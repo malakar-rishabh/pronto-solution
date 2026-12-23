@@ -1,184 +1,184 @@
-
-/* ======================================
-   ENERGY SAVINGS CALCULATOR SECTION
-====================================== */
+/* ==========================================
+   SECTION
+========================================== */
 
 .section {
   position: relative;
-  padding: 64px 0;
+  padding: 72px 24px;
   overflow: hidden;
   background: linear-gradient(
-    125deg,
-    #f8f9fc 0%,
-    #eff4fa 55%,
-    #eaf6ef 100%
+    120deg,
+    #f5f7fc 0%,
+    #eef3f9 55%,
+    #eaf5ef 100%
   );
+  color: #101a35;
 }
 
 .container {
-  position: relative;
-  width: 100%;
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 24px;
-  box-sizing: border-box;
-
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: 1fr 1.05fr;
   align-items: center;
-  gap: 40px;
+  gap: 48px;
 }
 
-.leftContent {
+/* ==========================================
+   LEFT SIDE CONTENT
+========================================== */
+
+.content {
   min-width: 0;
 }
-
-/* ======================================
-   SECTION HEADING
-====================================== */
 
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 24px;
-  color: #101932;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
-  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
 }
 
-.redMark {
+.brandMark {
   position: relative;
   display: inline-block;
-  width: 25px;
+  width: 32px;
   height: 20px;
   flex-shrink: 0;
 }
 
-.redMark::before,
-.redMark::after {
+.brandMark::before,
+.brandMark::after {
   content: "";
   position: absolute;
-  width: 9px;
+  width: 10px;
   height: 20px;
-  background: #ed0018;
-  transform: skew(-30deg);
+  background: #ed001b;
+  transform: skewX(-30deg);
 }
 
-.redMark::before {
-  left: 2px;
+.brandMark::before {
+  left: 4px;
 }
 
-.redMark::after {
-  left: 14px;
+.brandMark::after {
+  left: 18px;
 }
 
 .eyebrowLine {
-  width: 75px;
+  width: 70px;
   height: 1px;
-  background: #a7b0bb;
+  background: #a8b3c2;
 }
 
-.heading {
-  margin: 0;
-  font-size: clamp(30px, 3.2vw, 46px);
-  line-height: 1.15;
+.content h2 {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 3.2vw, 49px);
   font-weight: 800;
-  letter-spacing: -1.2px;
-  color: #101932;
+  line-height: 1.15;
+  letter-spacing: -1.6px;
 }
 
-.heading span {
-  color: #087c1c;
+.content h2 span {
+  color: #087c22;
 }
 
 .description {
-  margin: 18px 0 26px;
-  color: #475467;
+  margin: 0 0 28px;
   font-size: 17px;
-  line-height: 1.7;
+  line-height: 1.8;
+  color: #475569;
 }
 
-/* ======================================
-   FEATURE CARDS
-====================================== */
+/* ==========================================
+   BENEFIT CARDS
+========================================== */
 
-.featureGrid {
+.benefitsGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
-.featureCard {
+.benefitCard {
+  min-height: 112px;
+  padding: 16px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 112px;
-  padding: 14px 8px;
-  box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid #dfe8e4;
-  border-radius: 14px;
-  box-shadow: 0 5px 15px rgba(15, 35, 50, 0.04);
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.featureCard:hover {
-  transform: translateY(-4px);
-  border-color: #83bc8d;
-}
-
-.featureIcon {
-  width: 36px;
-  height: 36px;
-  color: #07851e;
-}
-
-.featureCard h3 {
-  margin: 0;
-  color: #101932;
-  font-size: 13px;
-  line-height: 1.4;
-  font-weight: 700;
   text-align: center;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #e0e8e5;
+  border-radius: 15px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+  transition: 0.25s ease;
 }
+
+.benefitCard svg {
+  color: #07832b;
+  flex-shrink: 0;
+}
+
+.benefitCard span {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.benefitCard:hover {
+  transform: translateY(-4px);
+  border-color: #86c99b;
+}
+
+/* ==========================================
+   PRODUCT IMAGE
+========================================== */
 
 .productImage {
+  position: relative;
   width: 100%;
   margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
 }
 
-.image {
+.productVisual {
   display: block;
   width: 100%;
+  max-width: 780px;
   height: auto;
-  max-height: 240px;
   object-fit: contain;
+  mix-blend-mode: multiply;
+
+  mask-image: linear-gradient(
+    to bottom,
+    #000 85%,
+    transparent 100%
+  );
 }
 
-/* ======================================
-   MEDIUM CALCULATOR CARD
-====================================== */
+/* ==========================================
+   CALCULATOR CARD
+========================================== */
 
 .calculatorCard {
   position: relative;
   width: 100%;
-  max-width: 590px;
-  min-width: 0;
+  max-width: 640px;
   margin: 0 auto;
   padding: 26px;
   box-sizing: border-box;
   background: #ffffff;
-  border: 1px solid #e1e8e5;
-  border-radius: 24px;
-  box-shadow: 0 15px 40px rgba(15, 30, 50, 0.07);
-  overflow: hidden;
+  border: 1px solid #e1e8eb;
+  border-radius: 26px;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.07);
 }
-
-/* Red top-right corner decoration */
 
 .calculatorCard::before {
   content: "";
@@ -187,102 +187,99 @@
   right: 0;
   width: 75px;
   height: 75px;
-  background: #ed0018;
-  border-radius: 0 23px 0 100%;
+  border-top: 7px solid #ed001b;
+  border-right: 7px solid #ed001b;
+  border-radius: 0 26px 0 0;
   pointer-events: none;
 }
 
-.calculatorCard::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 75px;
-  height: 75px;
-  background: #ffffff;
-  border-radius: 50%;
-  pointer-events: none;
-}
+/* ==========================================
+   CALCULATOR HEADER
+========================================== */
 
-.cardHeader {
-  position: relative;
-  z-index: 1;
+.formHeader {
   display: flex;
   align-items: center;
-  gap: 13px;
-  margin-bottom: 24px;
+  gap: 15px;
+  margin-bottom: 22px;
+  padding-right: 12px;
 }
 
-.calculatorLogo {
+.formLogo {
   width: 52px;
   height: auto;
   flex-shrink: 0;
-  object-fit: contain;
 }
 
-.cardHeader h3 {
-  margin: 0;
-  color: #101932;
-  font-size: clamp(22px, 2vw, 28px);
+.formHeader h3 {
+  margin: 0 0 6px;
+  font-size: clamp(21px, 2vw, 28px);
   font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+  color: #101a35;
 }
 
-.cardHeader p {
-  margin: 5px 0 0;
-  color: #667085;
+.formHeader p {
+  margin: 0;
+  color: #64748b;
   font-size: 13px;
   line-height: 1.5;
 }
 
-/* ======================================
-   FORM INPUTS
-====================================== */
+/* ==========================================
+   INPUT FIELDS
+========================================== */
 
 .formGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 14px;
+  gap: 16px 14px;
 }
 
-.formGroup {
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
   min-width: 0;
 }
 
-.formGroup label {
-  display: block;
-  margin-bottom: 8px;
-  color: #101932;
-  font-size: 12px;
+.field label {
+  color: #101a35;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .inputWrapper {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 9px;
-  width: 100%;
-  height: 46px;
-  padding: 0 12px;
+  gap: 10px;
+  height: 49px;
+  padding: 0 13px;
   box-sizing: border-box;
   background: #ffffff;
-  border: 1px solid #dce3df;
+  border: 1px solid #dce3e1;
   border-radius: 10px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: 0.2s ease;
 }
 
-.inputWrapper svg {
-  color: #07851e;
-  flex-shrink: 0;
+.inputWrapper:hover {
+  border-color: #9dc5a7;
 }
 
 .inputWrapper:focus-within {
-  border-color: #07851e;
-  box-shadow: 0 0 0 3px rgba(7, 133, 30, 0.08);
+  border-color: #07832b;
+  box-shadow: 0 0 0 3px rgba(7, 131, 43, 0.08);
 }
 
-.inputWrapper input {
+.inputWrapper > svg {
+  color: #07832b;
+  flex-shrink: 0;
+}
+
+.inputWrapper input,
+.inputWrapper select {
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -290,10 +287,27 @@
   border: none;
   outline: none;
   background: transparent;
-  color: #101932;
+  color: #101a35;
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
+}
+
+.inputWrapper input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.inputWrapper select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 22px;
+  text-overflow: ellipsis;
+}
+
+.inputWrapper select option {
+  color: #101a35;
+  background: #ffffff;
 }
 
 .inputWrapper input::-webkit-inner-spin-button,
@@ -304,221 +318,468 @@
 
 .inputWrapper input[type="number"] {
   appearance: textfield;
+  -moz-appearance: textfield;
 }
 
-/* ======================================
-   SAVINGS RESULT
-====================================== */
+.selectArrow {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+}
 
-.savingsResult {
+/* ==========================================
+   GOVERNMENT SUBSIDY TOGGLE
+========================================== */
+
+.subsidyToggle {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 24px;
-  padding: 18px 14px;
-  background: linear-gradient(
-    135deg,
-    #f0faf2,
-    #e7f5eb
-  );
-  border: 1px solid #deeee2;
-  border-radius: 15px;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  height: 49px;
+  box-sizing: border-box;
+  background: #f2f6f4;
+  border: 1px solid #dce6df;
+  border-radius: 10px;
 }
 
-.resultItem {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+.subsidyToggle button {
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.resultItem + .resultItem {
-  padding-left: 14px;
-  border-left: 1px solid #bfd9c5;
+.subsidyToggle button:hover {
+  background: #e3eee6;
 }
 
-.resultItem > div {
-  min-width: 0;
+.subsidyToggle .activeToggle,
+.subsidyToggle .activeToggle:hover {
+  color: #ffffff;
+  background: #087c22;
+  box-shadow: 0 3px 8px rgba(8, 124, 34, 0.15);
 }
 
-.resultIcon {
-  width: 34px;
-  height: 34px;
-  color: #07851e;
-  flex-shrink: 0;
-}
-
-.resultItem p {
-  margin: 0 0 5px;
-  color: #101932;
-  font-size: 11px;
-  line-height: 1.4;
-  font-weight: 600;
-}
-
-.resultItem strong {
-  display: block;
-  color: #087c1c;
-  font-size: clamp(20px, 2vw, 28px);
-  font-weight: 800;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-/* ======================================
+/* ==========================================
    CALCULATE BUTTON
-====================================== */
+========================================== */
 
 .calculateButton {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 20px;
+  padding: 12px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  width: 100%;
-  max-width: 360px;
-  min-height: 48px;
-  margin: 24px auto 0;
-  padding: 12px 20px;
   border: none;
   border-radius: 50px;
   background: linear-gradient(
     135deg,
-    #ff0018,
-    #d90000
+    #ed001b,
+    #d50013
   );
   color: #ffffff;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.25s, box-shadow 0.25s;
+  transition: 0.25s ease;
 }
 
 .calculateButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(230, 0, 0, 0.2);
+  box-shadow: 0 8px 20px rgba(220, 0, 15, 0.2);
 }
 
-.calculateButton:focus-visible {
-  outline: 3px solid #ff9b9b;
+.calculateButton:active {
+  transform: translateY(0);
+}
+
+.calculateButton:focus-visible,
+.subsidyToggle button:focus-visible {
+  outline: 3px solid #82c995;
   outline-offset: 3px;
 }
 
-.calculateButton svg {
-  transition: transform 0.25s ease;
+/* ==========================================
+   MONTHLY BILL AND SOLAR CAPACITY
+========================================== */
+
+.primaryResults {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+  padding: 17px 14px;
+  background: linear-gradient(
+    120deg,
+    #eff9f1,
+    #e6f5ec
+  );
+  border: 1px solid #dceee1;
+  border-radius: 14px;
 }
 
-.calculateButton:hover svg {
-  transform: translateX(4px);
+.primaryResult {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
+
+.primaryResult + .primaryResult {
+  padding-left: 15px;
+  border-left: 1px solid #c8ded0;
+}
+
+.primaryResult svg {
+  color: #07832b;
+  flex-shrink: 0;
+}
+
+.primaryResult span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #475569;
+}
+
+.primaryResult strong {
+  display: block;
+  color: #087c22;
+  font-size: clamp(22px, 2.2vw, 29px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   INVESTMENT RESULT CARDS
+========================================== */
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.resultCard {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 14px;
+  border: 1px solid #e1e8e4;
+  border-radius: 12px;
+  background: #ffffff;
+  min-width: 0;
+  transition: 0.25s ease;
+}
+
+.resultCard svg {
+  color: #07832b;
+  flex-shrink: 0;
+}
+
+.resultCard span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.resultCard strong {
+  color: #101a35;
+  font-size: clamp(19px, 1.8vw, 25px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.resultCard:nth-child(2) strong,
+.resultCard:nth-child(3) strong {
+  color: #087c22;
+}
+
+.resultCard:hover {
+  border-color: #9bd3aa;
+  background: #f9fdfa;
+}
+
+/* ==========================================
+   LIFETIME SOLAR BENEFITS
+========================================== */
+
+.lifetimeSection {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid #d9ebdf;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #f5fbf6 0%,
+    #e8f6ed 100%
+  );
+}
+
+.lifetimeHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.lifetimeHeading svg {
+  color: #087c22;
+  flex-shrink: 0;
+}
+
+.lifetimeHeading h4 {
+  margin: 0;
+  color: #101a35;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lifetimeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lifetimeItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lifetimeItem + .lifetimeItem {
+  padding-left: 14px;
+  border-left: 1px solid #c8dfce;
+}
+
+.lifetimeItem > div {
+  min-width: 0;
+}
+
+.lifetimeItem svg {
+  color: #087c22;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.lifetimeItem span {
+  display: block;
+  color: #101a35;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.lifetimeItem strong {
+  display: block;
+  color: #087c22;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.lifetimeItem small {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.lifetimeItem .negativeSavings {
+  color: #b91c1c;
+}
+
+/* ==========================================
+   SOLAR INVESTMENT TIMELINE
+========================================== */
+
+.timeline {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #d6e8dc;
+}
+
+.timelineHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.timelineHeader span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.timelineHeader strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: #101a35;
+}
+
+.timelineTrack {
+  display: flex;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dce9df;
+}
+
+.recoveryBar {
+  height: 100%;
+  background: #142440;
+  transition: width 0.4s ease;
+}
+
+.savingsBar {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #087c22,
+    #49b85a
+  );
+  transition: width 0.4s ease;
+}
+
+.timelineLegend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.timelineLegend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.recoveryDot,
+.savingsDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.recoveryDot {
+  background: #142440;
+}
+
+.savingsDot {
+  background: #087c22;
+}
+
+.timelineYears {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #64748b;
+}
+
+/* ==========================================
+   DISCLAIMER
+========================================== */
 
 .disclaimer {
   margin: 14px 0 0;
-  color: #7b8794;
+  color: #64748b;
   font-size: 10px;
   line-height: 1.6;
   text-align: center;
 }
 
-/* ======================================
+/* ==========================================
    TABLET RESPONSIVE
-====================================== */
+========================================== */
 
-@media (max-width: 1100px) {
-  .container {
-    gap: 24px;
-  }
-
-  .calculatorCard {
-    padding: 22px;
-  }
-
-  .featureGrid {
-    gap: 8px;
-  }
-
-  .resultIcon {
-    width: 27px;
-    height: 27px;
-  }
-}
-
-@media (max-width: 900px) {
-  .section {
-    padding: 48px 0;
-  }
-
+@media (max-width: 1024px) {
   .container {
     grid-template-columns: 1fr;
-    max-width: 700px;
-    gap: 30px;
+    max-width: 740px;
+    gap: 32px;
   }
 
   .calculatorCard {
-    max-width: 590px;
-  }
-
-  .heading {
-    font-size: 36px;
+    max-width: 640px;
   }
 
   .productImage {
-    max-width: 550px;
+    max-width: 600px;
     margin: 20px auto 0;
+  }
+
+  .section {
+    padding: 56px 24px;
   }
 }
 
-/* ======================================
+/* ==========================================
    MOBILE RESPONSIVE
-====================================== */
+========================================== */
 
-@media (max-width: 576px) {
+@media (max-width: 600px) {
   .section {
-    padding: 36px 0;
+    padding: 40px 16px;
   }
 
   .container {
-    padding: 0 16px;
     gap: 24px;
   }
 
+  .content h2 {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
   .eyebrow {
-    gap: 10px;
     font-size: 11px;
+    gap: 8px;
     margin-bottom: 18px;
   }
 
   .eyebrowLine {
-    flex: 1;
-    max-width: 45px;
+    display: none;
   }
 
-  .heading {
-    font-size: 30px;
-    letter-spacing: -0.7px;
-  }
-
-  .description {
-    margin: 14px 0 20px;
-    font-size: 14px;
-  }
-
-  .featureGrid {
+  .benefitsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .featureCard {
-    min-height: 96px;
+  .benefitCard {
+    min-height: 95px;
   }
 
-  .featureIcon {
-    width: 30px;
-    height: 30px;
-  }
-
-  .featureCard h3 {
-    font-size: 12px;
+  .productImage {
+    margin-top: 16px;
   }
 
   .calculatorCard {
@@ -526,118 +787,850 @@
     border-radius: 20px;
   }
 
-  .cardHeader {
+  .calculatorCard::before {
+    width: 50px;
+    height: 50px;
+    border-width: 5px;
+    border-radius: 0 20px 0 0;
+  }
+
+  .formHeader {
     gap: 10px;
     margin-bottom: 20px;
   }
 
-  .calculatorLogo {
-    width: 40px;
+  .formHeader h3 {
+    font-size: 21px;
   }
 
-  .cardHeader h3 {
-    font-size: 22px;
+  .formHeader p {
+    font-size: 12px;
   }
 
-  .cardHeader p {
-    font-size: 11px;
+  .formLogo {
+    width: 42px;
   }
 
   .formGrid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 15px;
   }
 
-  .savingsResult {
-    gap: 10px;
-    padding: 14px 10px;
-    margin-top: 20px;
+  .inputWrapper input,
+  .inputWrapper select {
+    font-size: 16px;
   }
 
-  .resultItem {
+  .primaryResults {
+    padding: 15px 10px;
+  }
+
+  .primaryResult {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
 
-  .resultItem + .resultItem {
-    padding-left: 10px;
+  .primaryResult strong {
+    font-size: 23px;
   }
 
-  .resultItem strong {
-    font-size: 22px;
+  .resultCard {
+    padding: 12px;
   }
 
-  .resultItem p {
-    font-size: 10px;
+  .resultCard span {
+    font-size: 11px;
+  }
+
+  .resultCard strong {
+    font-size: 20px;
+  }
+
+  .lifetimeSection {
+    padding: 14px;
+  }
+
+  .lifetimeGrid {
+    gap: 12px;
+  }
+
+  .lifetimeItem {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lifetimeItem + .lifetimeItem {
+    padding-left: 12px;
+  }
+
+  .lifetimeItem strong {
+    font-size: 21px;
+  }
+
+  .lifetimeItem span {
+    font-size: 11px;
+  }
+
+  .lifetimeHeading h4 {
+    font-size: 13px;
+  }
+
+  .timelineLegend span {
+    font-size: 9px;
   }
 
   .calculateButton {
-    max-width: 100%;
-    font-size: 15px;
-    margin-top: 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .calculatorCard {
+    padding: 18px 12px;
   }
 
-  .productImage {
-    margin-top: 16px;
+  .resultCard strong,
+  .lifetimeItem strong {
+    font-size: 18px;
   }
 
-  .image {
-    max-height: 190px;
+  .primaryResult strong {
+    font-size: 20px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .benefitCard,
+  .calculateButton,
+  .resultCard,
+  .recoveryBar,
+  .savingsBar {
+    transition: none;
+  }
+
+  .benefitCard:hover,
+  .calculateButton:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   FINAL COMPACT CALCULATOR LAYOUT
+========================================== */
+
+.section {
+  padding: 32px 24px;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  align-items: center;
+  gap: 40px;
+}
+
+/* Calculator */
+
+.calculatorCard {
+  width: 100%;
+  max-width: 520px;
+  padding: 20px;
+  border-radius: 20px;
+  margin: 0 auto;
+}
+
+.calculatorCard::before {
+  width: 45px;
+  height: 45px;
+  border-width: 4px;
+  border-radius: 0 20px 0 0;
+}
+
+/* Header */
+
+.formHeader {
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.formLogo {
+  width: 36px;
+}
+
+.formHeader h3 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.formHeader p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Form Inputs */
+
+.formGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.field {
+  gap: 5px;
+}
+
+.field label {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.inputWrapper,
+.subsidyToggle {
+  height: 42px;
+  border-radius: 8px;
+}
+
+.inputWrapper {
+  padding: 0 10px;
+  gap: 8px;
+}
+
+.inputWrapper > svg {
+  width: 17px;
+  height: 17px;
+}
+
+.inputWrapper input,
+.inputWrapper select {
+  font-size: 14px;
+}
+
+/* Calculate Button */
+
+.calculateButton {
+  min-height: 42px;
+  margin-top: 12px;
+  padding: 9px 14px;
+  font-size: 14px;
+  border-radius: 9px;
+}
+
+/* Monthly Bill & Recommended Solar */
+
+.primaryResults {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+}
+
+.primaryResult {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.primaryResult svg {
+  width: 22px;
+  height: 22px;
+}
+
+.primaryResult span {
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.primaryResult strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+/* ==========================================
+   COMPACT 2 X 2 RESULT GRID
+========================================== */
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.resultCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 12px;
+  min-height: 58px;
+  box-sizing: border-box;
+  border: 1px solid #e1e8e4;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.resultCard svg {
+  display: none;
+}
+
+.resultCard span {
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.resultCard strong {
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 800;
+  text-align: left;
+}
+
+/* ==========================================
+   LIFETIME SAVINGS
+========================================== */
+
+.lifetimeSection {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.lifetimeHeading {
+  margin-bottom: 10px;
+  gap: 6px;
+}
+
+.lifetimeHeading h4 {
+  font-size: 13px;
+}
+
+.lifetimeHeading svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lifetimeGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lifetimeItem {
+  display: block;
+}
+
+.lifetimeItem svg {
+  display: none;
+}
+
+.lifetimeItem + .lifetimeItem {
+  padding-left: 12px;
+}
+
+.lifetimeItem span {
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.lifetimeItem strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.lifetimeItem small {
+  display: none;
+}
+
+/* Timeline */
+
+.timeline {
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+.timelineHeader {
+  margin-bottom: 6px;
+}
+
+.timelineHeader span,
+.timelineHeader strong {
+  font-size: 10px;
+}
+
+.timelineTrack {
+  height: 7px;
+}
+
+.timelineLegend {
+  margin-top: 6px;
+}
+
+.timelineLegend span {
+  font-size: 9px;
+}
+
+.timelineYears {
+  display: none;
+}
+
+/* Disclaimer */
+
+.disclaimer {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   LEFT SIDE CONTENT
+========================================== */
+
+.eyebrow {
+  margin-bottom: 16px;
+}
+
+.content h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  margin-bottom: 16px;
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.benefitsGrid {
+  gap: 10px;
+}
+
+.benefitCard {
+  min-height: 90px;
+  padding: 12px 8px;
+  gap: 8px;
+}
+
+.benefitCard svg {
+  width: 28px;
+  height: 28px;
+}
+
+.benefitCard span {
+  font-size: 12px;
+}
+
+.productImage {
+  margin-top: 14px;
+}
+
+.productVisual {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+}
+
+/* ==========================================
+   SMALL DESKTOP SCREENS
+========================================== */
+
+@media (min-width: 1025px) and (max-height: 900px) {
+  .section {
+    padding: 24px 20px;
+  }
+
+  .calculatorCard {
+    padding: 16px 18px;
+  }
+
+  .formHeader {
+    margin-bottom: 10px;
+  }
+
+  .formGrid {
+    gap: 8px 10px;
+  }
+
+  .resultCard {
+    padding: 7px 10px;
+    min-height: 52px;
+  }
+
+  .lifetimeSection {
+    padding: 10px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 40px 20px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    max-width: 700px;
+    gap: 24px;
+  }
+
+  .calculatorCard {
+    max-width: 520px;
+  }
+
+  .productVisual {
+    max-height: 260px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .section {
+    padding: 32px 14px;
+  }
+
+  .container {
+    gap: 20px;
+  }
+
+  .calculatorCard {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+
+  .formHeader h3 {
+    font-size: 19px;
+  }
+
+  .formHeader p {
+    font-size: 11px;
+  }
+
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .inputWrapper,
+  .subsidyToggle {
+    height: 44px;
+  }
+
+  .inputWrapper input,
+  .inputWrapper select {
+    font-size: 16px;
+  }
+
+  .primaryResult strong {
+    font-size: 20px;
+  }
+
+  .resultCard strong {
+    font-size: 17px;
+  }
+
+  .lifetimeItem strong {
+    font-size: 19px;
+  }
+
+  .benefitsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 380px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .primaryResult svg {
+    display: none;
+  }
+
+  .lifetimeItem strong {
+    font-size: 18px;
+  }
+} 
+
+
+/* ==========================================
+   CUSTOM SOLAR TYPE DROPDOWN
+========================================== */
+
+.customDropdown {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Dropdown Trigger */
+
+.dropdownTrigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  box-sizing: border-box;
+  border: 1px solid #dce3e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #101a35;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropdownTrigger:hover {
+  border-color: #8fbd9c;
+}
+
+.dropdownTrigger:focus-visible,
+.dropdownActive {
+  outline: none;
+  border-color: #087c22;
+  box-shadow: 0 0 0 3px rgba(8, 124, 34, 0.08);
+}
+
+.dropdownIcon {
+  color: #087c22;
+  flex-shrink: 0;
+}
+
+.dropdownValue {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dropdownArrow {
+  color: #087c22;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.dropdownArrowOpen {
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   DROPDOWN MENU
+========================================== */
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  min-width: 250px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #dce8df;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  animation: dropdownFadeIn 0.18s ease;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dropdown Options */
+
+.dropdownOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dropdownOption + .dropdownOption {
+  margin-top: 4px;
+}
+
+.dropdownOption:hover {
+  background: #f3f7f4;
+}
+
+.dropdownOption:focus-visible {
+  outline: 2px solid #087c22;
+  outline-offset: -2px;
+}
+
+.dropdownSelected,
+.dropdownSelected:hover {
+  background: #eaf6ed;
+}
+
+/* Option Icons */
+
+.optionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #edf5ef;
+  color: #087c22;
+}
+
+.dropdownSelected .optionIcon {
+  background: #d7eddd;
+}
+
+/* Option Text */
+
+.optionContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.optionContent strong {
+  display: block;
+  color: #101a35;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.optionContent small {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.optionCheck {
+  color: #087c22;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   PREVENT DROPDOWN CLIPPING
+========================================== */
+
+.calculatorCard {
+  position: relative;
+  overflow: visible;
+}
+
+.formGrid,
+.field {
+  overflow: visible;
+}
+
+/* ==========================================
+   LIVE CALCULATION RESULT SPACING
+========================================== */
+
+.primaryResults {
+  margin-top: 12px;
+}
+
+.primaryResult > svg {
+  color: #087c22;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.resultCard strong,
+.lifetimeItem strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.lifetimeItem .negativeSavings {
+  color: #b91c1c;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .dropdownTrigger {
+    height: 44px;
+    font-size: 14px;
+    padding: 0 9px;
+    gap: 6px;
+  }
+
+  .dropdownMenu {
+    min-width: 220px;
+    max-width: calc(100vw - 60px);
+  }
+
+  .dropdownOption {
+    padding: 10px 8px;
+  }
+
+  .optionContent strong {
+    font-size: 12px;
+  }
+
+  .optionContent small {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dropdownMenu {
+    width: 100%;
+    min-width: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .featureCard,
-  .calculateButton,
-  .calculateButton svg {
+  .dropdownMenu {
+    animation: none;
+  }
+
+  .dropdownArrow,
+  .dropdownTrigger,
+  .dropdownOption {
     transition: none;
-  }
-
-  .featureCard:hover,
-  .calculateButton:hover,
-  .calculateButton:hover svg {
-    transform: none;
-  }
-}
-.productImage {
-  position: relative;
-  width: 100%;
-  margin-top: 24px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.productImage img {
-  display: block;
-  width: 100%;
-  max-width: 780px;
-  height: auto;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(
-    to bottom,
-    black 85%,
-    transparent 100%
-  );
-}
-
-/* Tablet */
-@media (max-width: 1024px) {
-  .productImage img {
-    max-width: 600px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .productImage {
-    margin-top: 20px;
-  }
-
-  .productImage img {
-    width: 100%;
-    max-width: 100%;
   }
 }

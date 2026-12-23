@@ -61,4 +61,8 @@ export const navigation = [
     label: "Contact Us",
     href: "/contact",
   },
+  {
+    label: "Solar Calculator",
+    href: "/#savings-calculator",
+  },
 ];

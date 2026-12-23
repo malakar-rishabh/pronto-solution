@@ -1,93 +1,58 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+} from "react";
+
 import Image from "next/image";
 
 import {
   IndianRupee,
-  Layers,
-  MapPin,
-  Building2,
+  Zap,
   Sun,
   BatteryCharging,
-  Settings,
-  House,
-  Factory,
-  HandCoins,
-  ChartNoAxesCombined,
-  ArrowRight,
+  ChevronDown,
+  Check,
+  TrendingUp,
 } from "lucide-react";
 
-import CustomSelect from "@/components/ui/CustomSelect";
 import { getImagePath } from "@/utils/getImagePath";
-
 import styles from "./SavingsCalculator.module.css";
 
-const solutionOptions = [
-  {
-    label: "Solar + Battery",
-    value: "solar-battery",
-    icon: Layers,
+type SolarType = "ongrid" | "hybrid";
+
+const SOLAR_LIFE = 30;
+
+// Internal pricing — not displayed to customers
+
+const SOLAR_PRICES = {
+  ongrid: {
+    withoutSubsidy: 40000,
+    withSubsidy: 65000,
   },
+  hybrid: {
+    withoutSubsidy: 70000,
+    withSubsidy: 80000,
+  },
+};
+
+const SOLAR_OPTIONS = [
   {
-    label: "Solar Solutions",
-    value: "solar",
+    value: "ongrid" as const,
+    label: "On-Grid Solar",
+    description: "Connected to electricity grid",
     icon: Sun,
   },
   {
-    label: "Battery Storage",
-    value: "battery",
+    value: "hybrid" as const,
+    label: "Hybrid Solar",
+    description: "Includes 1 hour backup",
     icon: BatteryCharging,
   },
-  {
-    label: "Power Optimization",
-    value: "optimization",
-    icon: Settings,
-  },
 ];
-
-const locationOptions = [
-  { label: "Madhya Pradesh", value: "mp" },
-  { label: "Maharashtra", value: "maharashtra" },
-  { label: "Gujarat", value: "gujarat" },
-  { label: "Rajasthan", value: "rajasthan" },
-  { label: "Uttar Pradesh", value: "up" },
-  { label: "Delhi", value: "delhi" },
-  { label: "Other", value: "other" },
-];
-
-const facilityOptions = [
-  {
-    label: "Residential",
-    value: "residential",
-    icon: House,
-  },
-  {
-    label: "Commercial",
-    value: "commercial",
-    icon: Building2,
-  },
-  {
-    label: "Industrial",
-    value: "industrial",
-    icon: Factory,
-  },
-  {
-    label: "Commercial / Industrial",
-    value: "commercial-industrial",
-    icon: Factory,
-  },
-];
-
-// Illustrative savings rates.
-// Replace these with your verified business calculation.
-const savingsRates: Record<string, number> = {
-  "solar-battery": 0.60,
-  solar: 0.45,
-  battery: 0.20,
-  optimization: 0.15,
-};
 
 const formatCurrency = (amount: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -96,155 +61,582 @@ const formatCurrency = (amount: number) =>
     maximumFractionDigits: 0,
   }).format(amount);
 
-export default function SavingsCalculatorForm() {
-  const [monthlyCost, setMonthlyCost] = useState("5000");
-  const [solution, setSolution] = useState("solar");
-  const [location, setLocation] = useState("mp");
-  const [facility, setFacility] = useState("commercial");
-  const [monthlySavings, setMonthlySavings] = useState(2250);
+// ==========================================
+// CALCULATION LOGIC
+// ==========================================
 
-  const calculateSavings = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+function calculateSolarSavings(
+  monthlyUnits: number,
+  unitRate: number,
+  solarType: SolarType,
+  subsidy: boolean
+) {
+  const monthlyBill = monthlyUnits * unitRate;
 
-    const cost = Number(monthlyCost);
+  const recommendedKW = monthlyUnits / 4 / 30;
 
-    if (!Number.isFinite(cost) || cost < 0) return;
+  const systemKW = Math.ceil(recommendedKW);
 
-    const rate = savingsRates[solution] ?? 0;
+  const pricePerKW = subsidy
+    ? SOLAR_PRICES[solarType].withSubsidy
+    : SOLAR_PRICES[solarType].withoutSubsidy;
 
-    setMonthlySavings(Math.round(cost * rate));
+  const projectCost = systemKW * pricePerKW;
+
+  const annualSavings = monthlyBill * 12;
+
+  const roiYears =
+    annualSavings > 0
+      ? projectCost / annualSavings
+      : 0;
+
+  const freeElectricityYears =
+    annualSavings > 0
+      ? Math.max(0, SOLAR_LIFE - roiYears)
+      : 0;
+
+  const lifetimeSavings =
+    annualSavings * SOLAR_LIFE - projectCost;
+
+  const recoveryPercentage = Math.min(
+    100,
+    (roiYears / SOLAR_LIFE) * 100
+  );
+
+  return {
+    monthlyBill,
+    systemKW,
+    projectCost,
+    annualSavings,
+    roiYears,
+    freeElectricityYears,
+    lifetimeSavings,
+    recoveryPercentage,
   };
+}
+
+// ==========================================
+// CALCULATOR COMPONENT
+// ==========================================
+
+export default function SavingsCalculatorForm() {
+  const [monthlyUnits, setMonthlyUnits] =
+    useState("");
+
+  const [unitRate, setUnitRate] =
+    useState("");
+
+  const [solarType, setSolarType] =
+    useState<SolarType>("ongrid");
+
+  const [subsidy, setSubsidy] =
+    useState(false);
+
+  const [dropdownOpen, setDropdownOpen] =
+    useState(false);
+
+  const dropdownRef =
+    useRef<HTMLDivElement>(null);
+
+  const dropdownButtonRef =
+    useRef<HTMLButtonElement>(null);
+
+  // ========================================
+  // CLOSE DROPDOWN ON OUTSIDE CLICK
+  // ========================================
+
+  useEffect(() => {
+    function handleOutsideClick(
+      event: PointerEvent
+    ) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(
+          event.target as Node
+        )
+      ) {
+        setDropdownOpen(false);
+      }
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (
+        event.key === "Escape" &&
+        dropdownOpen
+      ) {
+        setDropdownOpen(false);
+        dropdownButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener(
+      "pointerdown",
+      handleOutsideClick
+    );
+
+    document.addEventListener(
+      "keydown",
+      handleEscape
+    );
+
+    return () => {
+      document.removeEventListener(
+        "pointerdown",
+        handleOutsideClick
+      );
+
+      document.removeEventListener(
+        "keydown",
+        handleEscape
+      );
+    };
+  }, [dropdownOpen]);
+
+  // ========================================
+  // AUTOMATIC LIVE CALCULATION
+  // ========================================
+
+  const units = Number(monthlyUnits);
+  const rate = Number(unitRate);
+
+  const isValid =
+    Number.isFinite(units) &&
+    Number.isFinite(rate) &&
+    Number.isFinite(units * rate * 360) &&
+    units > 0 &&
+    rate > 0;
+
+  const result = calculateSolarSavings(
+    isValid ? units : 0,
+    isValid ? rate : 0,
+    solarType,
+    subsidy
+  );
+
+  const showResults = isValid;
+
+  const selectedOption =
+    SOLAR_OPTIONS.find(
+      (option) => option.value === solarType
+    ) ?? SOLAR_OPTIONS[0];
+
+  const SelectedIcon = selectedOption.icon;
+
+  const displayMoney = (amount: number) =>
+    showResults
+      ? formatCurrency(amount)
+      : "₹ —";
+
+  const displayYears = (years: number) =>
+    showResults
+      ? `${years.toFixed(2)} Years`
+      : "— Years";
 
   return (
     <div className={styles.calculatorCard}>
-      <div className={styles.cardHeader}>
+
+      {/* Calculator Header */}
+
+      <div className={styles.formHeader}>
         <Image
-          src={getImagePath("/logos/pronto-icon.svg")}
+          src={getImagePath(
+            "/logos/pronto-icon.svg"
+          )}
           alt="Pronto"
-          width={52}
-          height={52}
-          className={styles.calculatorLogo}
+          width={60}
+          height={60}
+          className={styles.formLogo}
         />
 
         <div>
-          <h3>Calculate Your Savings</h3>
-          <p>Enter a few details to get estimated savings.</p>
+          <h3>Calculate Your Solar Savings</h3>
+
+          <p>
+            Know your investment. Discover your
+            future savings.
+          </p>
         </div>
       </div>
 
-      <form onSubmit={calculateSavings}>
-        <div className={styles.formGrid}>
-          <div className={styles.formGroup}>
-            <label htmlFor="monthly-cost">
-              Current Monthly Energy Cost (₹)
-            </label>
+      {/* Input Fields */}
 
-            <div className={styles.inputWrapper}>
-              <IndianRupee size={20} />
+      <div className={styles.formGrid}>
 
-              <input
-                id="monthly-cost"
-                type="number"
-                min="0"
-                step="any"
-                required
-                value={monthlyCost}
-                onChange={(event) =>
-                  setMonthlyCost(event.target.value)
-                }
-                placeholder="Enter monthly bill"
+        {/* Monthly Electricity Units */}
+
+        <div className={styles.field}>
+          <label htmlFor="monthlyUnits">
+            Monthly Electricity Units (kWh)
+          </label>
+
+          <div className={styles.inputWrapper}>
+            <Zap size={18} />
+
+            <input
+              id="monthlyUnits"
+              type="number"
+              inputMode="decimal"
+              min="1"
+              step="any"
+              placeholder="e.g. 300"
+              value={monthlyUnits}
+              onChange={(e) =>
+                setMonthlyUnits(e.target.value)
+              }
+            />
+          </div>
+        </div>
+
+        {/* Electricity Rate */}
+
+        <div className={styles.field}>
+          <label htmlFor="unitRate">
+            Electricity Rate (₹/Unit)
+          </label>
+
+          <div className={styles.inputWrapper}>
+            <IndianRupee size={18} />
+
+            <input
+              id="unitRate"
+              type="number"
+              inputMode="decimal"
+              min="0.01"
+              step="any"
+              placeholder="e.g. 10"
+              value={unitRate}
+              onChange={(e) =>
+                setUnitRate(e.target.value)
+              }
+            />
+          </div>
+        </div>
+
+        {/* Custom Solar Type Dropdown */}
+
+        <div className={styles.field}>
+          <label htmlFor="solarTypeButton">
+            Solar System Type
+          </label>
+
+          <div
+            ref={dropdownRef}
+            className={styles.customDropdown}
+          >
+            <button
+              id="solarTypeButton"
+              ref={dropdownButtonRef}
+              type="button"
+              aria-expanded={dropdownOpen}
+              aria-controls="solarTypeOptions"
+              className={`${styles.dropdownTrigger} ${
+                dropdownOpen
+                  ? styles.dropdownActive
+                  : ""
+              }`}
+              onClick={() =>
+                setDropdownOpen(!dropdownOpen)
+              }
+            >
+              <SelectedIcon
+                size={18}
+                className={styles.dropdownIcon}
+              />
+
+              <span
+                className={styles.dropdownValue}
+              >
+                {selectedOption.label}
+              </span>
+
+              <ChevronDown
+                size={16}
+                className={`${styles.dropdownArrow} ${
+                  dropdownOpen
+                    ? styles.dropdownArrowOpen
+                    : ""
+                }`}
+              />
+            </button>
+
+            {dropdownOpen && (
+              <div
+                id="solarTypeOptions"
+                className={styles.dropdownMenu}
+                role="group"
+                aria-label="Solar system options"
+              >
+                {SOLAR_OPTIONS.map((option) => {
+                  const Icon = option.icon;
+
+                  const isSelected =
+                    solarType === option.value;
+
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={isSelected}
+                      className={`${styles.dropdownOption} ${
+                        isSelected
+                          ? styles.dropdownSelected
+                          : ""
+                      }`}
+                      onClick={() => {
+                        setSolarType(option.value);
+                        setDropdownOpen(false);
+                        dropdownButtonRef.current?.focus();
+                      }}
+                    >
+                      <div
+                        className={
+                          styles.optionIcon
+                        }
+                      >
+                        <Icon size={19} />
+                      </div>
+
+                      <div
+                        className={
+                          styles.optionContent
+                        }
+                      >
+                        <strong>
+                          {option.label}
+                        </strong>
+
+                        <small>
+                          {option.description}
+                        </small>
+                      </div>
+
+                      {isSelected && (
+                        <Check
+                          size={17}
+                          className={
+                            styles.optionCheck
+                          }
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Government Subsidy */}
+
+        <div className={styles.field}>
+          <label id="subsidy-label">
+            Government Subsidy
+          </label>
+
+          <div
+            className={styles.subsidyToggle}
+            role="group"
+            aria-labelledby="subsidy-label"
+          >
+            <button
+              type="button"
+              aria-pressed={!subsidy}
+              className={
+                !subsidy
+                  ? styles.activeToggle
+                  : ""
+              }
+              onClick={() => setSubsidy(false)}
+            >
+              No
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={subsidy}
+              className={
+                subsidy
+                  ? styles.activeToggle
+                  : ""
+              }
+              onClick={() => setSubsidy(true)}
+            >
+              Yes
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Automatic Calculation Results */}
+
+      <div aria-live="polite">
+
+        {/* Monthly Bill & Solar Recommendation */}
+
+        <div className={styles.primaryResults}>
+          <div className={styles.primaryResult}>
+
+            {/* Indian Rupee Icon */}
+
+            <IndianRupee size={26} />
+
+            <div>
+              <span>Monthly Electricity Bill</span>
+
+              <strong>
+                {displayMoney(result.monthlyBill)}
+              </strong>
+            </div>
+          </div>
+
+          <div className={styles.primaryResult}>
+            <Sun size={26} />
+
+            <div>
+              <span>Recommended Solar</span>
+
+              <strong>
+                {showResults
+                  ? `${result.systemKW} kW`
+                  : "— kW"}
+              </strong>
+            </div>
+          </div>
+        </div>
+
+        {/* Compact Investment Results */}
+
+        <div className={styles.resultGrid}>
+
+          <div className={styles.resultCard}>
+            <span>Estimated Project Cost</span>
+
+            <strong>
+              {displayMoney(result.projectCost)}
+            </strong>
+          </div>
+
+          <div className={styles.resultCard}>
+            <span>Annual Electricity Savings</span>
+
+            <strong>
+              {displayMoney(result.annualSavings)}
+            </strong>
+          </div>
+
+          <div className={styles.resultCard}>
+            <span>ROI / Payback Period</span>
+
+            <strong>
+              {displayYears(result.roiYears)}
+            </strong>
+          </div>
+
+          <div className={styles.resultCard}>
+            <span>Solar Panel Lifespan</span>
+
+            <strong>{SOLAR_LIFE} Years</strong>
+          </div>
+        </div>
+
+        {/* Lifetime Benefits */}
+
+        <div className={styles.lifetimeSection}>
+          <div className={styles.lifetimeHeading}>
+            <TrendingUp size={17} />
+
+            <h4>Your Long-Term Solar Benefits</h4>
+          </div>
+
+          <div className={styles.lifetimeGrid}>
+
+            <div className={styles.lifetimeItem}>
+              <div>
+                <span>Saving Years After ROI</span>
+
+                <strong>
+                  {displayYears(
+                    result.freeElectricityYears
+                  )}
+                </strong>
+              </div>
+            </div>
+
+            <div className={styles.lifetimeItem}>
+              <div>
+                <span>30-Year Net Savings</span>
+
+                <strong
+                  className={
+                    showResults &&
+                    result.lifetimeSavings < 0
+                      ? styles.negativeSavings
+                      : ""
+                  }
+                >
+                  {displayMoney(
+                    result.lifetimeSavings
+                  )}
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          {/* Investment Timeline */}
+
+          <div className={styles.timeline}>
+            <div className={styles.timelineHeader}>
+              <span>Solar Investment Journey</span>
+
+              <strong>30 Years</strong>
+            </div>
+
+            <div className={styles.timelineTrack}>
+              <div
+                className={styles.recoveryBar}
+                style={{
+                  width: showResults
+                    ? `${result.recoveryPercentage}%`
+                    : "0%",
+                }}
+              />
+
+              <div
+                className={styles.savingsBar}
+                style={{
+                  width: showResults
+                    ? `${
+                        100 -
+                        result.recoveryPercentage
+                      }%`
+                    : "0%",
+                }}
               />
             </div>
-          </div>
 
-          <div className={styles.formGroup}>
-            <label htmlFor="solution-type">
-              Type of Solution
-            </label>
+            <div className={styles.timelineLegend}>
+              <span>
+                <i className={styles.recoveryDot} />
+                Investment Recovery
+              </span>
 
-            <CustomSelect
-              id="solution-type"
-              label="Type of Solution"
-              value={solution}
-              onChange={setSolution}
-              options={solutionOptions}
-              icon={Layers}
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="calculator-location">
-              Location
-            </label>
-
-            <CustomSelect
-              id="calculator-location"
-              label="Location"
-              value={location}
-              onChange={setLocation}
-              options={locationOptions}
-              icon={MapPin}
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="facility-type">
-              Facility Type
-            </label>
-
-            <CustomSelect
-              id="facility-type"
-              label="Facility Type"
-              value={facility}
-              onChange={setFacility}
-              options={facilityOptions}
-              icon={Building2}
-            />
-          </div>
-        </div>
-
-        <div
-          className={styles.savingsResult}
-          aria-live="polite"
-        >
-          <div className={styles.resultItem}>
-            <HandCoins className={styles.resultIcon} />
-
-            <div>
-              <p>Estimated Monthly Savings</p>
-              <strong>
-                {formatCurrency(monthlySavings)}
-              </strong>
-            </div>
-          </div>
-
-          <div className={styles.resultItem}>
-            <ChartNoAxesCombined
-              className={styles.resultIcon}
-            />
-
-            <div>
-              <p>Estimated Yearly Savings</p>
-              <strong>
-                {formatCurrency(monthlySavings * 12)}
-              </strong>
+              <span>
+                <i className={styles.savingsDot} />
+                Saving Years
+              </span>
             </div>
           </div>
         </div>
+      </div>
 
-        <button
-          type="submit"
-          className={styles.calculateButton}
-        >
-          Calculate Savings
-          <ArrowRight size={20} />
-        </button>
+      {/* Disclaimer */}
 
-        <p className={styles.disclaimer}>
-          * Illustrative estimates only. Actual savings depend
-          on energy usage, tariffs and system design.
-        </p>
-      </form>
+      <p className={styles.disclaimer}>
+        * Estimated savings assume full electricity
+        bill savings and constant tariffs. Actual
+        savings may vary. Government subsidy
+        deductions are not included.
+      </p>
     </div>
   );
 }

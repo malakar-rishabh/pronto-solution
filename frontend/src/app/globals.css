@@ -186,7 +186,9 @@ img {
   color: var(--primary);
 }
 
-.nav-link.active::after {
+/* Default hidden underline */
+
+.nav-link::after {
   position: absolute;
   bottom: 15px;
   left: 0;
@@ -194,6 +196,15 @@ img {
   height: 2px;
   background: var(--primary);
   content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+/* Show underline only on active link */
+
+.nav-link.active::after {
+  transform: scaleX(1);
 }
 
 .nav-dropdown {
