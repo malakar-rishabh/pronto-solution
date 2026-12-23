@@ -2031,3 +2031,378 @@ img {
 .hero-section {
   background-image: url("/images/hero/hero-banner.jpg");
 }
+
+/* =========================================
+   WHY CHOOSE PRONTO SECTION
+========================================= */
+
+.why-choose-section {
+  padding: 65px 0 35px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.why-choose-grid > * {
+  min-width: 0;
+}
+
+/* =========================================
+   LEFT SIDE CONTENT
+========================================= */
+
+.why-choose-content {
+  position: relative;
+  z-index: 2;
+}
+
+.why-choose-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  color: #101a35;
+}
+
+.why-choose-eyebrow span {
+  width: 42px;
+  height: 3px;
+  border-radius: 10px;
+  background: #078318;
+}
+
+.why-choose-content h2 {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 3.1vw, 48px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #101a35;
+}
+
+.why-choose-content h2 span {
+  display: block;
+  color: #087d17;
+}
+
+.why-choose-description {
+  margin: 0 0 25px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #465064;
+}
+
+/* =========================================
+   BENEFIT CARDS
+========================================= */
+
+.why-choose-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.why-choose-card {
+  padding: 20px 15px;
+  background: linear-gradient(
+    145deg,
+    #f6fcf8,
+    #f0f8f3
+  );
+  border: 1px solid #dceee2;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(10, 80, 35, 0.04);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.why-choose-card:hover {
+  transform: translateY(-5px);
+  border-color: #91cfa0;
+  box-shadow: 0 12px 25px rgba(10, 80, 35, 0.1);
+}
+
+.why-choose-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  color: #098b1b;
+}
+
+.why-choose-rupee-icon {
+  border: 3px solid currentColor;
+  border-radius: 50%;
+}
+
+.why-choose-rupee-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.why-choose-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.35;
+  color: #101a35;
+}
+
+.why-choose-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #465064;
+}
+
+/* =========================================
+   RIGHT SIDE IMAGE
+========================================= */
+
+.why-choose-visual {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  width: 100%;
+  padding: 20px 0 0;
+}
+
+.why-choose-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.4;
+  overflow: hidden;
+  border-radius: 35px 35px 35px 35px;
+
+  clip-path: polygon(
+    20% 0,
+    100% 0,
+    100% 82%,
+    84% 100%,
+    0 100%,
+    0 62%
+  );
+}
+
+.why-choose-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Top Green Decoration */
+
+.why-choose-decoration-top {
+  position: absolute;
+  top: 0;
+  right: -35px;
+  width: 125px;
+  height: 125px;
+  border-radius: 30px;
+
+  background: linear-gradient(
+    145deg,
+    #12b72c,
+    #c3f1c9
+  );
+
+  transform: skewX(-32deg);
+  z-index: -1;
+}
+
+/* Bottom Green Decoration */
+
+.why-choose-decoration-bottom {
+  position: absolute;
+  right: -5px;
+  bottom: 0;
+  width: 120px;
+  height: 75px;
+
+  background: linear-gradient(
+    135deg,
+    #38c944,
+    #078719
+  );
+
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+
+  border-radius: 0 0 25px 0;
+  pointer-events: none;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .why-choose-section {
+    padding: 45px 0 25px;
+  }
+
+  .why-choose-grid {
+    gap: 22px;
+  }
+
+  .why-choose-card {
+    padding: 15px 12px;
+  }
+
+  .why-choose-card h3 {
+    font-size: 15px;
+  }
+
+  .why-choose-card p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .why-choose-section {
+    padding: 35px 0 25px;
+  }
+
+  .why-choose-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .why-choose-eyebrow {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .why-choose-eyebrow span {
+    width: 30px;
+  }
+
+  .why-choose-content h2 {
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+  }
+
+  .why-choose-description {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* Horizontal Scrollable Cards */
+
+  .why-choose-cards {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #b5d9bc transparent;
+    padding: 5px 0 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .why-choose-card {
+    flex: 0 0 165px;
+    scroll-snap-align: start;
+    padding: 16px 13px;
+    border-radius: 14px;
+  }
+
+  .why-choose-card h3 {
+    font-size: 15px;
+  }
+
+  .why-choose-card p {
+    font-size: 13px;
+  }
+
+  .why-choose-card-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+  }
+
+  .why-choose-card-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .why-choose-rupee-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .why-choose-visual {
+    padding-top: 10px;
+  }
+
+  .why-choose-image-wrapper {
+    aspect-ratio: 1.35;
+    border-radius: 22px;
+
+    clip-path: polygon(
+      12% 0,
+      100% 0,
+      100% 85%,
+      86% 100%,
+      0 100%,
+      0 40%
+    );
+  }
+
+  .why-choose-decoration-top {
+    width: 75px;
+    height: 75px;
+    right: -15px;
+  }
+
+  .why-choose-decoration-bottom {
+    width: 80px;
+    height: 50px;
+  }
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 380px) {
+  .why-choose-content h2 {
+    font-size: 27px;
+  }
+
+  .why-choose-card {
+    flex-basis: 150px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .why-choose-card {
+    transition: none;
+  }
+
+  .why-choose-card:hover {
+    transform: none;
+  }
+}

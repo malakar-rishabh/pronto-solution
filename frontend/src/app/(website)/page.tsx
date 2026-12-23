@@ -1,25 +1,20 @@
 import HeroSection from "@/components/website/sections/hero/HeroSection";
-
 import ServicesSection from "@/components/website/sections/services/ServicesSection";
-
 import SolutionsSection from "@/components/website/sections/solutions/SolutionsSection";
-
 import StatsSection from "@/components/website/sections/statistics/StatsSection";
-
 import CTASection from "@/components/website/sections/cta/CTASection";
-
+import WhyChooseSection from "@/components/website/sections/why-choose/WhyChooseSection";
+import SavingsCalculatorSection from "@/components/website/sections/savings-calculator/SavingsCalculatorSection";
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-
       <ServicesSection />
-
       <SolutionsSection />
-
-      {/* <StatsSection /> */}
-
+      <WhyChooseSection />
+      <SavingsCalculatorSection />
       <CTASection />
+      <StatsSection />
     </>
   );
 }

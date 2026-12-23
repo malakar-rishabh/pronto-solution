@@ -1,0 +1,235 @@
+
+/* ==============================
+   DROPDOWN TRIGGER
+============================== */
+
+.selectTrigger {
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid #dce3df;
+  border-radius: 10px;
+
+  color: #101932;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.selectTrigger:hover {
+  border-color: #07851e;
+}
+
+.selectTrigger:focus-visible,
+.selectTrigger[data-state="open"] {
+  border-color: #07851e;
+  box-shadow: 0 0 0 3px rgba(7, 133, 30, 0.09);
+}
+
+/* ==============================
+   DROPDOWN ICONS
+============================== */
+
+.selectIcon {
+  width: 20px;
+  height: 20px;
+  color: #07851e;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.selectValue {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.selectArrow {
+  width: 16px;
+  height: 16px;
+  color: #101932;
+  flex-shrink: 0;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.selectTrigger[data-state="open"] .selectArrow {
+  transform: rotate(180deg);
+  color: #07851e;
+}
+
+/* ==============================
+   DROPDOWN MENU
+============================== */
+
+.selectContent {
+  z-index: 9999;
+
+  width: var(--radix-select-trigger-width);
+
+  max-height: min(
+    280px,
+    var(--radix-select-content-available-height)
+  );
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #dce8df;
+  border-radius: 12px;
+
+  box-shadow:
+    0 12px 32px rgba(16, 25, 50, 0.12),
+    0 3px 8px rgba(16, 25, 50, 0.04);
+
+  animation: dropdownOpen 0.18s ease-out;
+}
+
+.selectViewport {
+  padding: 5px;
+}
+
+/* ==============================
+   DROPDOWN OPTIONS
+============================== */
+
+.selectItem {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 42px;
+  padding: 10px 32px 10px 12px;
+  box-sizing: border-box;
+
+  border-radius: 8px;
+
+  color: #101932;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.selectItem[data-highlighted] {
+  background: #f0f8f2;
+  color: #07851e;
+}
+
+.selectItem[data-state="checked"] {
+  background: #e7f5eb;
+  color: #07851e;
+  font-weight: 600;
+}
+
+.optionIcon {
+  width: 18px;
+  height: 18px;
+  color: #07851e;
+  flex-shrink: 0;
+}
+
+.selectCheck {
+  position: absolute;
+  right: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #07851e;
+}
+
+/* ==============================
+   SCROLL BUTTONS
+============================== */
+
+.scrollButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 25px;
+  color: #07851e;
+  background: #ffffff;
+  cursor: default;
+}
+
+/* ==============================
+   ANIMATION
+============================== */
+
+@keyframes dropdownOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 576px) {
+  .selectTrigger {
+    height: 48px;
+    font-size: 14px;
+  }
+
+  .selectItem {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selectContent {
+    animation: none;
+  }
+
+  .selectTrigger,
+  .selectArrow,
+  .selectItem {
+    transition: none;
+  }
+}

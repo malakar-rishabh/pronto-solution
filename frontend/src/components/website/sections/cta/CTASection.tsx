@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { getImagePath } from "@/utils/getImagePath";
 
 import Container from "@/components/common/Container";
 
@@ -10,7 +11,7 @@ export default function CTASection() {
       <Container>
         <div className="cta-banner">
           <Image
-            src="/images/hero/solar-banner.webp"
+            src={getImagePath("/images/hero/solar-banner.webp")}
             alt=""
             fill
             sizes="100vw"
@@ -21,7 +22,7 @@ export default function CTASection() {
 
           <div className="cta-brand">
             <Image
-              src="/logos/pronto-icon.svg"
+              src={getImagePath("/logos/pronto-icon.svg")}
               alt=""
               width={260}
               height={260}
