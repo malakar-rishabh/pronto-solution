@@ -11,6 +11,7 @@ import {
   MessageCircle,
   ChevronDown,
 } from "lucide-react";
+import { getImagePath } from "@/utils/getImagePath";
 
 import Container from "@/components/common/Container";
 import Logo from "@/components/common/Logo";

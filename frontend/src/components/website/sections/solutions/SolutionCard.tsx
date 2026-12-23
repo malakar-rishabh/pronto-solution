@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getImagePath } from "@/utils/getImagePath";
 
 import {
   House,
@@ -33,7 +34,7 @@ export default function SolutionCard({
       {/* Solution Image */}
       <div className="solution-card-image">
         <Image
-          src={solution.image}
+          src={getImagePath(solution.image)}
           alt={solution.title}
           fill
           sizes="(max-width: 768px) 80vw,

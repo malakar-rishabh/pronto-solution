@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getImagePath } from "@/utils/getImagePath";
 
 import {
   BatteryCharging,
@@ -39,7 +40,7 @@ export default function ServiceCard({
         aria-label={service.title}
       >
         <Image
-          src={service.image}
+          src={getImagePath(service.image)}
           alt={service.title}
           fill
           sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -2027,3 +2027,7 @@ img {
   }
 
 }
+
+.hero-section {
+  background-image: url("/images/hero/hero-banner.jpg");
+}
