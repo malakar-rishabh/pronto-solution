@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
 
-  basePath: "/pronto-solutions",
+  basePath: "/pronto-solution",
 
   trailingSlash: true,
 
