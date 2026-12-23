@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+dist/
+.vercel/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python backend
+__pycache__/
+*.pyc
+.venv/
+venv/
+db.sqlite3
+
+# Logs
+*.log
+
+# TypeScript
+*.tsbuildinfo
+
+# Operating system
+.DS_Store
+Thumbs.db
