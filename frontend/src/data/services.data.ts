@@ -3,16 +3,17 @@ import type { Service } from "@/types/service.types";
 export const services: Service[] = [
   {
     id: 1,
-    title: "Lithium Batteries",
+    title: "Batteries",
     slug: "lithium-batteries",
     description:
       "Reliable and efficient lithium-ion battery solutions for backup and storage.",
     image: "/images/services/lithium-battery.webp",
     icon: "battery",
+    href: "/services/lithium-batteries",
   },
   {
     id: 2,
-    title: "Solar Inverters",
+    title: "Inverters",
     slug: "solar-inverters",
     description:
       "Efficient and smart solar inverters for residential, commercial and industrial use.",
@@ -21,7 +22,7 @@ export const services: Service[] = [
   },
   {
     id: 3,
-    title: "Solar Power Plants",
+    title: "Power Plants",
     slug: "solar-power-plants",
     description:
       "End-to-end solar power plant solutions for long-term, clean and reliable energy.",
@@ -30,7 +31,7 @@ export const services: Service[] = [
   },
   {
     id: 4,
-    title: "Solar Street Lights",
+    title: "Street Lights",
     slug: "solar-street-lights",
     description:
       "Energy-efficient and durable solar street lighting solutions.",
@@ -39,8 +40,8 @@ export const services: Service[] = [
   },
   {
     id: 5,
-    title: "Residential Solar",
-    slug: "residential-solar",
+    title: "Solar Pumps",
+    slug: "solar-pumps",
     description:
       "Clean and cost-effective solar solutions for your home.",
     image: "/images/services/residential-solar.webp",

@@ -1,3 +1,6 @@
+
+import BatterySolutionsSection from "@/components/website/sections/battery-solutions/BatterySolutionsSection";
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -22,14 +25,21 @@ export default async function ServicePage({
 }: ServicePageProps) {
   const { slug } = await params;
 
-  const title = slug.replace(/-/g, " ");
+  if (slug === "lithium-batteries") {
+    return <BatterySolutionsSection />;
+  }
+
+  const title = slug
+    .split("-")
+    .map(
+      (word) =>
+        word.charAt(0).toUpperCase() + word.slice(1)
+    )
+    .join(" ");
 
   return (
     <main style={{ padding: "80px 24px" }}>
-      <h1 style={{ textTransform: "capitalize" }}>
-        {title}
-      </h1>
-
+      <h1>{title}</h1>
       <p>Detailed information coming soon.</p>
     </main>
   );

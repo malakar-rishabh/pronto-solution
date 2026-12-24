@@ -6,6 +6,7 @@ import CTASection from "@/components/website/sections/cta/CTASection";
 import WhyChooseSection from "@/components/website/sections/why-choose/WhyChooseSection";
 import SavingsCalculatorSection from "@/components/website/sections/savings-calculator/SavingsCalculatorSection";
 import CompletedProjectsSection from "@/components/website/sections/completed-projects/CompletedProjectsSection";
+import HowItWorksSection from "@/components/website/sections/how-it-works/HowItWorksSection";
 export default function HomePage() {
   return (
     <>
@@ -15,6 +16,7 @@ export default function HomePage() {
       <WhyChooseSection />
       <SavingsCalculatorSection />
       <CompletedProjectsSection />
+      <HowItWorksSection />
       <CTASection />
       <StatsSection />
     </>

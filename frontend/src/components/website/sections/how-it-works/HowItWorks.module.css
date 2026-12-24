@@ -1,0 +1,678 @@
+
+/* ==========================================
+   MAIN SECTION
+========================================== */
+
+.section {
+  position: relative;
+  padding: 65px 0 110px;
+  background: linear-gradient(
+    135deg,
+    #f8f9fc 0%,
+    #f7fbfa 55%,
+    #eef9f1 100%
+  );
+  overflow: hidden;
+  scroll-margin-top: 90px;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* ==========================================
+   PRONTO BACKGROUND WATERMARK
+========================================== */
+
+.brandWatermark {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  width: 370px;
+  opacity: 0.075;
+  pointer-events: none;
+  user-select: none;
+}
+
+.brandWatermark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.sectionHeader {
+  position: relative;
+  margin-bottom: 45px;
+}
+
+/* Small Section Heading */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+  color: #101a35;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Red Pronto Marks */
+
+.brandMarks {
+  display: inline-flex;
+  gap: 5px;
+  padding-left: 5px;
+}
+
+.brandMarks i {
+  display: block;
+  width: 10px;
+  height: 24px;
+  background: #ed001b;
+  transform: skewX(-32deg);
+}
+
+.eyebrowLine {
+  display: block;
+  width: 130px;
+  height: 1px;
+  background: #b5bec7;
+}
+
+/* Main Heading */
+
+.heading {
+  margin: 0 0 20px;
+  color: #101a35;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+}
+
+/* Green Highlighted Text */
+
+.highlight {
+  position: relative;
+  display: inline-block;
+  color: #087c22;
+}
+
+.highlight svg {
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  pointer-events: none;
+}
+
+.description {
+  margin: 0;
+  color: #475569;
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   PROCESS GRID
+========================================== */
+
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(
+    5,
+    minmax(0, 1fr)
+  );
+  align-items: stretch;
+  gap: 28px;
+}
+
+.processItem {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+/* ==========================================
+   PROCESS CARD
+========================================== */
+
+.processCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 265px;
+  padding: 45px 16px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f2faf5 100%
+  );
+
+  border: 1px solid #cce7d4;
+  border-radius: 22px;
+
+  box-shadow: 0 8px 24px #087c2208;
+
+  text-align: center;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.processCard:hover {
+  transform: translateY(-7px);
+  border-color: #7bc58d;
+  box-shadow: 0 15px 35px #087c2215;
+}
+
+/* ==========================================
+   STEP NUMBER
+========================================== */
+
+.stepNumber {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 48px;
+  height: 30px;
+  padding: 0 10px;
+
+  background: linear-gradient(
+    135deg,
+    #d8fbd6,
+    #bdf1bb
+  );
+
+  border: 1px solid #b6e6b9;
+  border-radius: 30px;
+
+  color: #08651d;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   PROCESS ICON
+========================================== */
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 85px;
+  height: 85px;
+  margin-bottom: 16px;
+
+  color: #087c22;
+
+  transition: transform 0.3s ease;
+}
+
+.iconWrapper svg {
+  width: 65px;
+  height: 65px;
+}
+
+.processCard:hover .iconWrapper {
+  transform: scale(1.08);
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.cardTitle {
+  margin: 0 0 12px;
+  color: #101a35;
+  font-size: clamp(16px, 1.4vw, 21px);
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+.cardDescription {
+  max-width: 230px;
+  margin: 0 auto;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   GREEN CORNER BRANDING
+========================================== */
+
+.cardCorner {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+
+  width: 43px;
+  height: 43px;
+
+  background: linear-gradient(
+    135deg,
+    #22c535,
+    #07851e
+  );
+
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    0 100%,
+    40% 88%,
+    70% 60%,
+    90% 25%
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   CONNECTING ARROWS
+========================================== */
+
+.connector {
+  position: absolute;
+  top: 50%;
+  right: -35px;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  background: #ffffff;
+  border: 1px solid #e1efe3;
+  border-radius: 50%;
+
+  box-shadow: 0 3px 10px #087c2209;
+
+  transform: translateY(-50%);
+}
+
+.connectorInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  background: #d8f7d6;
+  border: 1px solid #bce8bc;
+  border-radius: 50%;
+
+  color: #087c22;
+}
+
+/* ==========================================
+   DECORATIVE BOTTOM WAVE
+========================================== */
+
+.bottomWave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 85px;
+  pointer-events: none;
+}
+
+.bottomWave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .processGrid {
+    gap: 22px;
+  }
+
+  .processCard {
+    padding-inline: 12px;
+    min-height: 260px;
+  }
+
+  .cardTitle {
+    font-size: 17px;
+  }
+
+  .cardDescription {
+    font-size: 13px;
+  }
+
+  .connector {
+    right: -29px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .connectorInner {
+    width: 26px;
+    height: 26px;
+  }
+
+  .connectorInner svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 50px 0 85px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 32px;
+  }
+
+  .heading {
+    font-size: 40px;
+  }
+
+  .processGrid {
+    grid-template-columns: repeat(
+      6,
+      minmax(0, 1fr)
+    );
+    gap: 20px;
+  }
+
+  .processItem {
+    grid-column: span 2;
+  }
+
+  .processItem:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .processItem:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  .processItem:nth-child(3) .connector {
+    display: none;
+  }
+
+  .processCard {
+    min-height: 245px;
+    padding: 45px 18px 22px;
+  }
+
+  .cardTitle {
+    font-size: 19px;
+  }
+
+  .cardDescription {
+    font-size: 14px;
+  }
+
+  .connector {
+    right: -28px;
+  }
+
+  .brandWatermark {
+    width: 270px;
+    right: -30px;
+  }
+
+  .bottomWave {
+    height: 65px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .section {
+    padding: 35px 0 65px;
+    scroll-margin-top: 75px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 26px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .brandMarks i {
+    width: 7px;
+    height: 18px;
+  }
+
+  .eyebrowLine {
+    width: 55px;
+  }
+
+  .heading {
+    font-size: 32px;
+    line-height: 1.25;
+    letter-spacing: -0.9px;
+    margin-bottom: 16px;
+  }
+
+  .highlight svg {
+    bottom: -6px;
+    height: 8px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .brandWatermark {
+    width: 190px;
+    top: -20px;
+    right: -35px;
+    opacity: 0.055;
+  }
+
+  /* Vertical Process Layout */
+
+  .processGrid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .processItem,
+  .processItem:nth-child(4),
+  .processItem:nth-child(5) {
+    grid-column: auto;
+  }
+
+  /* Compact Mobile Cards */
+
+  .processCard {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 15px;
+    align-items: center;
+
+    min-height: 135px;
+    padding: 25px 20px 20px 18px;
+
+    border-radius: 16px;
+    text-align: left;
+  }
+
+  .stepNumber {
+    top: 9px;
+    left: auto;
+    right: 10px;
+    min-width: 32px;
+    height: 23px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+
+  .iconWrapper {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+
+    width: 65px;
+    height: 65px;
+    margin: 0;
+  }
+
+  .iconWrapper svg {
+    width: 47px;
+    height: 47px;
+  }
+
+  .cardTitle {
+    grid-column: 2;
+    align-self: end;
+
+    margin: 0 0 6px;
+    padding-right: 20px;
+
+    font-size: 17px;
+    letter-spacing: -0.3px;
+  }
+
+  .cardDescription {
+    grid-column: 2;
+    align-self: start;
+
+    max-width: none;
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* Vertical Connecting Arrow */
+
+  .connector,
+  .processItem:nth-child(3) .connector {
+    display: flex;
+
+    top: auto;
+    right: auto;
+    bottom: -29px;
+    left: 50%;
+
+    width: 34px;
+    height: 34px;
+
+    transform:
+      translateX(-50%)
+      rotate(90deg);
+  }
+
+  .connectorInner {
+    width: 25px;
+    height: 25px;
+  }
+
+  .cardCorner {
+    width: 32px;
+    height: 32px;
+  }
+
+  .processCard:hover {
+    transform: none;
+  }
+
+  .bottomWave {
+    height: 45px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .heading {
+    font-size: 28px;
+  }
+
+  .processCard {
+    grid-template-columns: 50px minmax(0, 1fr);
+    column-gap: 12px;
+    padding-inline: 14px;
+  }
+
+  .iconWrapper {
+    width: 50px;
+  }
+
+  .iconWrapper svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cardTitle {
+    font-size: 15px;
+  }
+
+  .cardDescription {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .processCard,
+  .iconWrapper {
+    transition: none;
+  }
+
+  .processCard:hover,
+  .processCard:hover .iconWrapper {
+    transform: none;
+  }
+}

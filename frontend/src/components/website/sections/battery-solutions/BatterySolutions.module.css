@@ -1,0 +1,775 @@
+
+/* ==========================================
+   MAIN SECTION
+========================================== */
+
+.section {
+  position: relative;
+  padding: 15px 0 90px;
+
+  background: linear-gradient(
+    135deg,
+    #f7f9fc 0%,
+    #f5faf8 55%,
+    #eef9f0 100%
+  );
+
+  overflow: hidden;
+  scroll-margin-top: 90px;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* ==========================================
+   BACKGROUND PRONTO WATERMARK
+========================================== */
+
+.brandWatermark {
+  position: absolute;
+  top: 5px;
+  right: 45px;
+
+  width: 340px;
+
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+}
+
+.brandWatermark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.sectionHeader {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-bottom: 18px;
+
+  color: #101a35;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.brandMarks {
+  display: inline-flex;
+  gap: 5px;
+  padding-left: 5px;
+}
+
+.brandMarks i {
+  display: block;
+
+  width: 10px;
+  height: 23px;
+
+  background: #087c22;
+  transform: skewX(-32deg);
+}
+
+.eyebrowLine {
+  width: 125px;
+  height: 1px;
+  background: #aab8c2;
+}
+
+.heading {
+  margin: 0 0 17px;
+
+  color: #101a35;
+
+  font-size: clamp(32px, 4vw, 55px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+}
+
+.highlight {
+  position: relative;
+  display: inline-block;
+  color: #087c22;
+}
+
+.highlight svg {
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+
+  width: 100%;
+  height: 12px;
+
+  pointer-events: none;
+}
+
+.description {
+  margin: 0;
+
+  color: #475569;
+  font-size: clamp(14px, 1.4vw, 19px);
+  line-height: 1.65;
+}
+
+/* ==========================================
+   BATTERY PRODUCT GRID
+========================================== */
+
+.batteryGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+/* ==========================================
+   BATTERY CARD
+========================================== */
+
+.batteryCard {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 205px;
+
+  padding: 17px 18px 15px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f0faf4 100%
+  );
+
+  border: 1px solid #c8e5d3;
+  border-radius: 20px;
+
+  box-shadow: 0 5px 18px #087c2206;
+
+  text-decoration: none;
+  color: inherit;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.batteryCard:hover {
+  transform: translateY(-5px);
+  border-color: #77c68b;
+  box-shadow: 0 12px 28px #087c2214;
+}
+
+.batteryCard:focus-visible {
+  outline: 2px solid #087c22;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   PRODUCT TITLE
+========================================== */
+
+.cardTitle {
+  position: relative;
+  z-index: 2;
+
+  margin: 0 0 8px;
+
+  color: #101a35;
+
+  font-size: clamp(17px, 1.5vw, 23px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+/* ==========================================
+   CARD BODY
+========================================== */
+
+.cardBody {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.95fr);
+
+  align-items: center;
+  gap: 8px;
+
+  flex: 1;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  height: 100%;
+}
+
+.cardDescription {
+  margin: 0 0 15px;
+
+  color: #475569;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   PRODUCT IMAGE
+========================================== */
+
+.productImage {
+  position: relative;
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 130px;
+
+  pointer-events: none;
+}
+
+.batteryImage {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  mix-blend-mode: multiply;
+
+  transition: transform 0.4s ease;
+}
+
+.batteryCard:hover .batteryImage {
+  transform: scale(1.07);
+}
+
+/* ==========================================
+   ARROW BUTTON
+========================================== */
+
+.arrowButton {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  margin-top: auto;
+
+  flex-shrink: 0;
+
+  color: #087c22;
+  background: #e0f9db;
+
+  border: 1px solid #a7e4a3;
+  border-radius: 50%;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.batteryCard:hover .arrowButton {
+  background: #087c22;
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   GREEN CORNER BRANDING
+========================================== */
+
+.cardCorner {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+
+  width: 43px;
+  height: 43px;
+
+  background: linear-gradient(
+    135deg,
+    #28d83d,
+    #07951e
+  );
+
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    0 100%,
+    35% 92%,
+    65% 70%,
+    88% 35%
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   BOTTOM FEATURES BAR
+========================================== */
+
+.featuresBar {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: center;
+
+  margin-top: 25px;
+  padding: 18px 12px;
+
+  background: linear-gradient(
+    90deg,
+    #e8f7ed,
+    #f0faf3,
+    #e8f7ed
+  );
+
+  border: 1px solid #e2f2e6;
+  border-radius: 50px;
+}
+
+.featureItem {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+  padding: 4px 15px;
+}
+
+.featureItem:not(:last-child)::after {
+  position: absolute;
+
+  top: 50%;
+  right: 0;
+
+  width: 1px;
+  height: 42px;
+
+  background: #9bc7ad;
+
+  transform: translateY(-50%);
+  content: "";
+}
+
+.featureIcon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: #087c22;
+}
+
+.featureContent h3 {
+  margin: 0 0 4px;
+
+  color: #101a35;
+
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.featureContent p {
+  margin: 0;
+
+  color: #475569;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   BOTTOM DECORATIVE WAVE
+========================================== */
+
+.bottomWave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+
+  width: 100%;
+  height: 65px;
+
+  pointer-events: none;
+}
+
+.bottomWave svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .batteryGrid {
+    gap: 12px;
+  }
+
+  .batteryCard {
+    padding: 15px 13px;
+    min-height: 195px;
+  }
+
+  .cardTitle {
+    font-size: 19px;
+  }
+
+  .cardDescription {
+    font-size: 13px;
+  }
+
+  .productImage {
+    height: 115px;
+  }
+
+  .featureItem {
+    gap: 10px;
+    padding-inline: 10px;
+  }
+
+  .featureIcon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .featureContent h3 {
+    font-size: 15px;
+  }
+
+  .featureContent p {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 45px 0 75px;
+  }
+
+  .batteryGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+  }
+
+  .batteryCard {
+    min-height: 205px;
+    padding: 18px;
+  }
+
+  .cardTitle {
+    font-size: 21px;
+  }
+
+  .cardDescription {
+    font-size: 14px;
+  }
+
+  .productImage {
+    height: 135px;
+  }
+
+  .brandWatermark {
+    width: 260px;
+    right: 0;
+  }
+
+  .featuresBar {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .featureItem {
+    justify-content: flex-start;
+  }
+
+  .featureItem:nth-child(2)::after {
+    display: none;
+  }
+
+  .featureContent h3 {
+    font-size: 16px;
+  }
+
+  .featureContent p {
+    font-size: 12px;
+  }
+
+  .bottomWave {
+    height: 50px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .section {
+    padding: 35px 0 60px;
+    scroll-margin-top: 75px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 24px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .brandMarks i {
+    width: 7px;
+    height: 18px;
+  }
+
+  .eyebrowLine {
+    width: 65px;
+  }
+
+  .heading {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .highlight svg {
+    bottom: -6px;
+    height: 8px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .brandWatermark {
+    top: 0;
+    right: -35px;
+    width: 190px;
+    opacity: 0.055;
+  }
+
+  .batteryGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .batteryCard {
+    min-height: 235px;
+
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .cardTitle {
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+  }
+
+  .cardBody {
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: flex-end;
+
+    gap: 7px;
+  }
+
+  .cardContent {
+    display: contents;
+  }
+
+  .cardDescription {
+    order: 0;
+
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .productImage {
+    order: 1;
+
+    height: 100px;
+    margin-top: auto;
+  }
+
+  .arrowButton {
+    order: 2;
+
+    width: 30px;
+    height: 30px;
+
+    margin-top: 0;
+  }
+
+  .arrowButton svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cardCorner {
+    width: 32px;
+    height: 32px;
+  }
+
+  .batteryCard:hover {
+    transform: none;
+  }
+
+  .featuresBar {
+    gap: 18px 10px;
+
+    margin-top: 20px;
+    padding: 16px 10px;
+
+    border-radius: 16px;
+  }
+
+  .featureItem {
+    gap: 8px;
+    padding: 0 4px;
+    align-items: flex-start;
+  }
+
+  .featureIcon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .featureContent h3 {
+    font-size: 12px;
+  }
+
+  .featureContent p {
+    font-size: 10px;
+  }
+
+  .featureItem::after {
+    display: none;
+  }
+
+  .bottomWave {
+    height: 35px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 360px) {
+  .heading {
+    font-size: 28px;
+  }
+
+  .batteryGrid {
+    gap: 8px;
+  }
+
+  .batteryCard {
+    padding: 10px;
+  }
+
+  .cardTitle {
+    font-size: 14px;
+  }
+
+  .productImage {
+    height: 85px;
+  }
+
+  .featuresBar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .batteryCard,
+  .batteryImage,
+  .arrowButton {
+    transition: none;
+  }
+
+  .batteryCard:hover,
+  .batteryCard:hover .batteryImage,
+  .batteryCard:hover .arrowButton {
+    transform: none;
+  }
+}

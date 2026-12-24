@@ -4,6 +4,7 @@ export interface Service {
   slug: string;
   description: string;
   image: string;
+  href?: string;
   icon:
     | "battery"
     | "inverter"

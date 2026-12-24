@@ -238,7 +238,7 @@ export default function SavingsCalculatorForm() {
       {/* Calculator Header */}
 
       <div className={styles.formHeader}>
-        <Image
+        {/* <Image
           src={getImagePath(
             "/logos/pronto-icon.svg"
           )}
@@ -246,7 +246,7 @@ export default function SavingsCalculatorForm() {
           width={60}
           height={60}
           className={styles.formLogo}
-        />
+        /> */}
 
         <div>
           <h3>Calculate Your Solar Savings</h3>
@@ -478,7 +478,7 @@ export default function SavingsCalculatorForm() {
 
             {/* Indian Rupee Icon */}
 
-            <IndianRupee size={26} />
+            {/* <IndianRupee size={26} /> */}
 
             <div>
               <span>Monthly Electricity Bill</span>

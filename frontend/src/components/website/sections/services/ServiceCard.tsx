@@ -1,4 +1,4 @@
-import Image from "next/image";
+  import Image from "next/image";
 import Link from "next/link";
 import { getImagePath } from "@/utils/getImagePath";
 
@@ -35,38 +35,39 @@ export default function ServiceCard({
   return (
     <article className="service-card">
       <Link
-        href={`/services/${service.slug}`}
-        className="service-image-wrapper"
-        aria-label={service.title}
+        href={service.href ?? `/services/${service.slug}`}
+        className="service-card-link"
+        aria-label={`Explore ${service.title}`}
       >
-        <Image
-          src={getImagePath(service.image)}
-          alt={service.title}
-          fill
-          sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="service-image"
-        />
+        {/* Service Image */}
+        <div className="service-image-wrapper">
+          <Image
+            src={getImagePath(service.image)}
+            alt={service.title}
+            fill
+            sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="service-image"
+          />
+        </div>
+
+        {/* Service Content */}
+        <div className="service-card-content">
+          <div className="service-icon">
+            <Icon size={30} strokeWidth={1.8} />
+          </div>
+
+          <div className="service-card-info">
+            <h3>{service.title}</h3>
+
+            <p>{service.description}</p>
+
+            <span className="explore-link">
+              Explore More
+              <ArrowRight size={18} />
+            </span>
+          </div>
+        </div>
       </Link>
-
-      <div className="service-card-content">
-        <div className="service-icon">
-          <Icon size={30} strokeWidth={1.8} />
-        </div>
-
-        <div className="service-card-info">
-          <h3>{service.title}</h3>
-
-          <p>{service.description}</p>
-
-          <Link
-            href={`/services/${service.slug}`}
-            className="explore-link"
-          >
-            Explore More
-            <ArrowRight size={18} />
-          </Link>
-        </div>
-      </div>
     </article>
   );
 }

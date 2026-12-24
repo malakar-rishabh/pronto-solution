@@ -8,15 +8,15 @@ export const navigation = [
     href: "/#solutions",
     children: [
       {
-        label: "Lithium Batteries",
+        label: "Batteries",
         href: "/services/lithium-batteries",
       },
       {
-        label: "Solar Inverters",
+        label: "Inverters",
         href: "/services/solar-inverters",
       },
       {
-        label: "Solar Street Lights",
+        label: "Street Lights",
         href: "/services/solar-street-lights",
       },
     ],
@@ -25,6 +25,10 @@ export const navigation = [
     label: "Solar Solutions",
     href: "/#solutions",
     children: [
+      {
+        label: "Solar Pumps",
+        href: "/services/solar-pumps",
+      },
       {
         label: "Solar Power Plants",
         href: "/services/solar-power-plants",
