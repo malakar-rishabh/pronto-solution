@@ -22,6 +22,25 @@ interface ServicePageProps {
   }>;
 }
 
+export async function generateMetadata({
+  params,
+}: ServicePageProps) {
+  const { slug } = await params;
+
+  const service = getServiceSolution(slug);
+
+  if (!service) {
+    return {
+      title: "Service Not Found | Pronto Solutions",
+    };
+  }
+
+  return {
+    title: `${service.title} ${service.highlight} | Pronto Solutions`,
+    description: service.description,
+  };
+}
+
 export default async function ServicePage({
   params,
 }: ServicePageProps) {
@@ -34,6 +53,9 @@ export default async function ServicePage({
   }
 
   return (
-    <ServiceSolutionsSection service={service} />
+    <ServiceSolutionsSection
+      key={slug}
+      service={service}
+    />
   );
 }

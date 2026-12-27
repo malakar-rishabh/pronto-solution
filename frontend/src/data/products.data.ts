@@ -3,9 +3,9 @@ import type {
   ProductCategory,
 } from "@/types/product.types";
 
-// import {
-//   inverterSubcategories,
-// } from "@/data/inverters.data";
+import {
+  inverterSubcategories,
+} from "@/data/inverters.data";
 
 import {
   inverterSeries,
@@ -70,177 +70,65 @@ function createInverter(
 // ==========================================
 
 const inverterProducts: Record<string, Product[]> = {
-  // ==========================================
-  // 1. PRATHVI SERIES - NON SOLAR
-  // ==========================================
+  // PRATHVI SERIES
 
-  "prathvi-series": [
-    createInverter(
-      101,
-      "Home UPS – Prathvi Series",
-      "home-ups-prathvi",
-      "/images/inverters/prathvi-series/home-ups.webp"
-    ),
+  "home-ups-prathvi": [],
 
-    createInverter(
-      102,
-      "Static UPS – Prathvi Series",
-      "static-ups-prathvi",
-      "/images/inverters/prathvi-series/static-ups.webp"
-    ),
-  ],
+  "static-ups-prathvi": [],
 
-  // ==========================================
-  // 2. AGNI SERIES - OFF GRID SOLAR
-  // ==========================================
+  // AGNI SERIES
 
-  "agni-series": [
-    createInverter(
-      201,
-      "PWM PCU – Agni Series",
-      "pwm-pcu-agni",
-      "/images/inverters/agni-series/pwm-pcu.webp"
-    ),
+  "pwm-pcu-agni": [],
 
-    createInverter(
-      202,
-      "MPPT Home PCU – Agni Series",
-      "mppt-home-pcu-agni",
-      "/images/inverters/agni-series/mppt-home-pcu.webp",
-      [],
-      true
-    ),
+  "mppt-home-pcu-agni": [],
 
-    createInverter(
-      203,
-      "MPPT PCU HKVA 1P – Agni Series",
-      "mppt-pcu-hkva-1p-agni",
-      "/images/inverters/agni-series/mppt-pcu-hkva-1p.webp"
-    ),
+  "mppt-pcu-hkva-1p-agni": [],
 
-    createInverter(
-      204,
-      "MPPT PCU HKVA 3P – Agni Series",
-      "mppt-pcu-hkva-3p-agni",
-      "/images/inverters/agni-series/mppt-pcu-hkva-3p.webp"
-    ),
-  ],
+  "mppt-pcu-hkva-3p-agni": [],
 
-  // ==========================================
-  // 3. JAL SERIES - LITHIUM INBUILT
-  // ==========================================
+  // JAL SERIES
 
-  "jal-series": [
-    createInverter(
-      301,
-      "Non Solar – Jal Series",
-      "non-solar-jal",
-      "/images/inverters/jal-series/non-solar.webp"
-    ),
+  "non-solar-jal": [],
 
-    createInverter(
-      302,
-      "MPPT PCU – Jal Series",
-      "mppt-pcu-jal",
-      "/images/inverters/jal-series/mppt-pcu.webp"
-    ),
+  "mppt-pcu-jal": [],
 
-    createInverter(
-      303,
-      "PWM PCU – Jal Series",
-      "pwm-pcu-jal",
-      "/images/inverters/jal-series/pwm-pcu.webp"
-    ),
+  "pwm-pcu-jal": [],
 
-    createInverter(
-      304,
-      "Built In Lithium Battery Solar Hybrid PCU",
-      "lithium-battery-solar-hybrid-pcu",
-      "/images/inverters/jal-series/lithium-hybrid-pcu.webp"
-    ),
-  ],
+  "lithium-battery-solar-hybrid-pcu": [],
 
-  // ==========================================
-  // 4. VAYU SERIES - ON GRID SOLAR
-  // ==========================================
+  // VAYU SERIES
 
-  "vayu-series": [
-    createInverter(
-      401,
-      "3 Phase – Vayu Series",
-      "3-phase-vayu",
-      "/images/inverters/vayu-series/3-phase.webp"
-    ),
+  "3-phase-vayu": [],
 
-    createInverter(
-      402,
-      "1 Phase – Vayu Series",
-      "1-phase-vayu",
-      "/images/inverters/vayu-series/1-phase.webp"
-    ),
-  ],
+  "1-phase-vayu": [],
 
-  // ==========================================
-  // 5. AMBER SERIES - HYBRID SOLAR
-  // ==========================================
+  // AMBER SERIES
 
-  "amber-series": [
-    createInverter(
-      501,
-      "3 Phase – Amber Series",
-      "3-phase-amber",
-      "/images/inverters/amber-series/3-phase.webp"
-    ),
+  "3-phase-amber": [],
 
-    createInverter(
-      502,
-      "1 Phase – Amber Series",
-      "1-phase-amber",
-      "/images/inverters/amber-series/1-phase.webp"
-    ),
-  ],
+  "1-phase-amber": [],
 
-  // ==========================================
-  // 6. ONLINE UPS
-  // ==========================================
+  // ONLINE UPS
 
-  "online-ups": [
-    createInverter(
-      601,
-      "1P – 1P OLU",
-      "1p-1p-olu",
-      "/images/inverters/online-ups/1p-1p-olu.webp"
-    ),
+  "1p-1p-olu": [],
 
-    createInverter(
-      602,
-      "3P – 1P OLU",
-      "3p-1p-olu",
-      "/images/inverters/online-ups/3p-1p-olu.webp"
-    ),
+  "3p-1p-olu": [],
 
-    createInverter(
-      603,
-      "3P – 3P OLU",
-      "3p-3p-olu",
-      "/images/inverters/online-ups/3p-3p-olu.webp"
-    ),
-  ],
+  "3p-3p-olu": [],
 };
 
 // ==========================================
 // DYNAMIC INVERTER PRODUCT CATEGORIES
 // ==========================================
-
 const inverterProductCategories: ProductCategory[] =
-  inverterSeries.map((series) => ({
-    slug: series.slug,
+  inverterSubcategories.map((subcategory) => ({
+    slug: subcategory.slug,
     serviceSlug: "solar-inverters",
-    title: series.title,
+    title: subcategory.title,
     highlight: "Products",
-    description: series.description,
+    description: subcategory.description,
     icon: "battery",
-    products: inverterProducts[series.slug] ?? [],
+    products: inverterProducts[subcategory.slug] ?? [],
   }));
 
 // Preserve existing subcategory routes for other series
@@ -520,7 +408,7 @@ export const productCategories: ProductCategory[] = [
       ),
     ],
   },
-  ...inverterProductCategories, 
+  ...inverterProductCategories,
 ];
 
 

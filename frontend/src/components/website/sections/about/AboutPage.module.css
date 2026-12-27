@@ -1,0 +1,723 @@
+/* =========================================
+   ABOUT US PAGE
+========================================= */
+
+.hero,
+.whoSection,
+.missionSection,
+.whySection,
+.banner {
+  --about-navy: #101c40;
+  --about-green: #087c20;
+  --about-text: #354253;
+  --about-light-green: #f0f9ef;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    #f8fafc 0%,
+    #f3f8f6 100%
+  );
+}
+
+.heroContainer {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: center;
+  min-height: 440px;
+  position: relative;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  padding: 24px 0 40px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--about-navy);
+  margin-bottom: 30px;
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--about-green);
+}
+
+.breadcrumb svg {
+  color: var(--about-green);
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 19px;
+  border-radius: 30px;
+  background: #c9efb7;
+  color: #075b13;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.heroHeading {
+  margin: 0;
+  font-size: clamp(34px, 3.6vw, 58px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+  color: var(--about-navy);
+}
+
+.heroHighlight {
+  display: block;
+  color: var(--about-green);
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.heroHighlight::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 65%;
+  height: 6px;
+  background: #4ab52f;
+  border-radius: 100% 80% 0 0;
+  transform: rotate(-1deg);
+}
+
+.heroDescription {
+  max-width: 500px;
+  color: var(--about-text);
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 20px 0 24px;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: linear-gradient(
+    110deg,
+    #098c1e,
+    #056212
+  );
+  color: #ffffff;
+  padding: 13px 27px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(8, 124, 32, 0.15);
+  transition: transform 0.25s ease;
+}
+
+.primaryButton:hover {
+  transform: translateY(-3px);
+}
+
+.heroVisual {
+  position: relative;
+  align-self: stretch;
+  min-height: 440px;
+  background: linear-gradient(
+    135deg,
+    #83d66c,
+    #c7ecc0
+  );
+  clip-path: polygon(
+    23% 0,
+    100% 0,
+    100% 55%,
+    86% 100%,
+    0 100%
+  );
+}
+
+.heroImageWrapper {
+  position: absolute;
+  inset: 0 18px 0 22px;
+  clip-path: polygon(
+    23% 0,
+    100% 0,
+    100% 55%,
+    86% 100%,
+    0 100%
+  );
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================================
+   COMMON SECTION HEADINGS
+========================================= */
+
+.sectionHeading {
+  color: var(--about-navy);
+  font-size: clamp(28px, 3vw, 43px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+  margin: 0 0 24px;
+}
+
+.highlight {
+  position: relative;
+  display: inline-block;
+  color: var(--about-green);
+}
+
+.highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 6px;
+  background: #42b12c;
+  border-radius: 100% 80% 0 0;
+  transform: rotate(-2deg);
+}
+
+.sectionDescription {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--about-text);
+  margin: 0 0 12px;
+}
+
+/* =========================================
+   WHO WE ARE
+========================================= */
+
+.whoSection {
+  padding: 48px 0;
+  background: #ffffff;
+  scroll-margin-top: 100px;
+}
+
+.whoGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.whoImageWrapper {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #edf5ed;
+}
+
+.whoImage {
+  object-fit: cover;
+}
+
+.aboutFeatures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.aboutFeatureCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 8px;
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    #f5fbf2,
+    #eaf7e6
+  );
+  color: var(--about-green);
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.aboutFeatureCard:hover {
+  transform: translateY(-4px);
+}
+
+.aboutFeatureCard h3 {
+  color: var(--about-navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* =========================================
+   MISSION AND VISION
+========================================= */
+
+.missionSection {
+  padding: 0 0 35px;
+  background: #ffffff;
+}
+
+.missionCard {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 38px;
+  border-radius: 24px;
+  background: linear-gradient(
+    110deg,
+    #f4faf2,
+    #eaf6e9
+  );
+}
+
+.brandWatermark {
+  position: absolute;
+  width: 230px;
+  right: -10px;
+  top: 5px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.missionCard > h2,
+.missionGrid {
+  position: relative;
+  z-index: 1;
+}
+
+.missionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  margin-top: 32px;
+}
+
+.missionItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.missionItem + .missionItem {
+  border-left: 1px solid #c7ddc5;
+  padding-left: 35px;
+}
+
+.missionIcon {
+  flex-shrink: 0;
+  color: var(--about-green);
+}
+
+.missionItem h3 {
+  color: var(--about-navy);
+  font-size: 24px;
+  font-weight: 750;
+  margin: 0 0 8px;
+}
+
+.missionItem p {
+  color: var(--about-text);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================================
+   WHY CHOOSE PRONTO
+========================================= */
+
+.whySection {
+  padding: 8px 0 45px;
+  background: #ffffff;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.whyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 14px;
+  background: linear-gradient(
+    160deg,
+    #ffffff,
+    #f7fbf5
+  );
+  border: 1px solid #dce8d9;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(17, 55, 24, 0.035);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.whyCard:hover {
+  transform: translateY(-5px);
+  border-color: #83c879;
+  box-shadow: 0 10px 25px rgba(17, 55, 24, 0.08);
+}
+
+.whyIcon {
+  color: var(--about-green);
+  margin-bottom: 14px;
+}
+
+.whyCard h3 {
+  font-size: 17px;
+  font-weight: 750;
+  color: var(--about-navy);
+  margin: 0 0 8px;
+}
+
+.whyCard p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--about-text);
+  margin: 0;
+}
+
+/* =========================================
+   BOTTOM BANNER
+========================================= */
+
+.banner {
+  position: relative;
+  min-height: 290px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.bannerImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.bannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(233, 250, 225, 0.98) 0%,
+    rgba(233, 250, 225, 0.8) 24%,
+    rgba(233, 250, 225, 0.1) 65%,
+    transparent 100%
+  );
+}
+
+.bannerContainer {
+  position: relative;
+  z-index: 2;
+  padding-top: 30px;
+  padding-bottom: 65px;
+}
+
+.bannerContainer h2 {
+  font-size: clamp(28px, 3vw, 43px);
+  line-height: 1.2;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -1px;
+  color: #102d1a;
+  margin: 0;
+}
+
+.bannerUnderline {
+  display: block;
+  width: 125px;
+  height: 6px;
+  background: #39a92b;
+  border-radius: 100% 80% 0 0;
+  transform: rotate(-3deg);
+  margin-top: 20px;
+}
+
+.bannerWave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 45px;
+  z-index: 3;
+}
+
+.bannerWave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .heroContainer {
+    grid-template-columns: 46% 54%;
+    min-height: 380px;
+  }
+
+  .heroVisual {
+    min-height: 380px;
+  }
+
+  .heroHeading {
+    letter-spacing: -1px;
+  }
+
+  .whoGrid {
+    gap: 24px;
+  }
+
+  .whoImageWrapper {
+    min-height: 340px;
+  }
+
+  .aboutFeatures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .whyGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .missionCard {
+    padding: 28px;
+  }
+
+  .missionGrid {
+    gap: 22px;
+  }
+
+  .missionItem + .missionItem {
+    padding-left: 22px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .heroContainer {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .heroContent {
+    padding: 20px 0 28px;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    margin-bottom: 22px;
+  }
+
+  .heroBadge {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .heroHeading {
+    font-size: clamp(32px, 8vw, 44px);
+    line-height: 1.15;
+  }
+
+  .heroDescription {
+    font-size: 15px;
+    margin: 18px 0 22px;
+  }
+
+  .primaryButton {
+    padding: 12px 23px;
+    font-size: 14px;
+  }
+
+  .heroVisual {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    clip-path: none;
+    border-radius: 18px;
+    margin-bottom: 24px;
+  }
+
+  .heroImageWrapper {
+    inset: 0;
+    clip-path: none;
+  }
+
+  .whoSection {
+    padding: 30px 0;
+  }
+
+  .whoGrid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .whoImageWrapper {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+  }
+
+  .sectionHeading {
+    font-size: 29px;
+    letter-spacing: -0.7px;
+    margin-bottom: 20px;
+  }
+
+  .sectionDescription {
+    font-size: 15px;
+  }
+
+  .aboutFeatures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .aboutFeatureCard {
+    padding: 18px 12px;
+  }
+
+  .missionSection {
+    padding-bottom: 28px;
+  }
+
+  .missionCard {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .missionGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 26px;
+  }
+
+  .missionItem {
+    gap: 14px;
+  }
+
+  .missionItem + .missionItem {
+    border-left: 0;
+    border-top: 1px solid #c7ddc5;
+    padding-left: 0;
+    padding-top: 24px;
+  }
+
+  .missionIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .missionItem h3 {
+    font-size: 21px;
+  }
+
+  .missionItem p {
+    font-size: 14px;
+  }
+
+  .brandWatermark {
+    width: 170px;
+    top: auto;
+    bottom: 0;
+  }
+
+  .whySection {
+    padding-bottom: 30px;
+  }
+
+  .whyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .whyCard {
+    padding: 20px 12px;
+    border-radius: 14px;
+  }
+
+  .whyCard:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .whyIcon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .whyCard h3 {
+    font-size: 15px;
+  }
+
+  .whyCard p {
+    font-size: 13px;
+  }
+
+  .banner {
+    min-height: 250px;
+  }
+
+  .bannerContainer h2 {
+    font-size: 27px;
+  }
+
+  .bannerOverlay {
+    background: linear-gradient(
+      90deg,
+      rgba(233, 250, 225, 0.96),
+      rgba(233, 250, 225, 0.65) 65%,
+      rgba(233, 250, 225, 0.1)
+    );
+  }
+
+  .bannerWave {
+    height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .aboutFeatureCard,
+  .whyCard {
+    transition: none;
+  }
+}

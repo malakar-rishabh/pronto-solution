@@ -225,3 +225,25 @@ export function getServiceSolution(slug: string) {
         (service) => service.slug === slug
     );
 }
+
+export function getInverterSeriesSolution(
+    slug: string
+): ServiceSolution | undefined {
+    const series = getInverterSeries(slug);
+
+    if (!series) {
+        return undefined;
+    }
+
+    return {
+        slug: series.slug,
+        eyebrow: "Inverters",
+        title: series.title,
+        highlight: "Solutions",
+        description: series.description,
+
+        categories: series.subcategories,
+
+        features: commonFeatures,
+    };
+}

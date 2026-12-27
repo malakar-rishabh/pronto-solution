@@ -1,0 +1,807 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 36px 0 90px;
+  background: linear-gradient(
+    135deg,
+    #ffffff 35%,
+    #f7f9fb 100%
+  );
+  color: #101b38;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   PRONTO WATERMARK
+========================= */
+
+.brandWatermark {
+  position: absolute;
+  top: 26%;
+  right: -65px;
+  width: 330px;
+  opacity: 0.075;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.watermarkImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* =========================
+   MAIN GRID
+========================= */
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.contactInfo {
+  position: relative;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 18px;
+  border-radius: 30px;
+  background: #e7ebf2;
+  color: #101b38;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.headingWrapper {
+  position: relative;
+  padding-left: 18px;
+}
+
+.headingWrapper::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 4px;
+  width: 3px;
+  background: #ed001b;
+  border-radius: 3px;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 54px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  color: #101b38;
+}
+
+.highlight {
+  position: relative;
+  display: block;
+  width: fit-content;
+  color: #087c19;
+}
+
+.highlight svg {
+  position: absolute;
+  width: 53%;
+  height: 12px;
+  right: 0;
+  bottom: -11px;
+}
+
+.description {
+  max-width: 650px;
+  margin: 24px 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #344054;
+}
+
+/* =========================
+   CONTACT CARDS
+========================= */
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contactCard {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 15px;
+  min-height: 80px;
+  border: 1px solid #dfe4e8;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 10px #101b3805;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contactCard:hover {
+  border-color: #9ecda5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px #087c190b;
+}
+
+.contactIcon {
+  width: 58px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #e9edf5;
+  color: #101b48;
+}
+
+.whatsappIcon {
+  background: #edf8ee;
+  color: #087c19;
+}
+
+.contactContent {
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 1px solid #d1d6df;
+}
+
+.contactContent h3 {
+  margin: 0 0 4px;
+  color: #101b38;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.contactContent p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: #344054;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.contactButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-width: 130px;
+  padding: 11px 14px;
+  border: 1.7px solid #101b48;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #101b48;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.contactButton:hover {
+  background: #101b48;
+  color: #ffffff;
+}
+
+.whatsappButton {
+  background: #101b38;
+  border-color: #101b38;
+  color: #ffffff;
+}
+
+.whatsappButton:hover {
+  background: #087c19;
+  border-color: #087c19;
+}
+
+.contactButton[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* =========================
+   CONTACT FORM
+========================= */
+
+.formWrapper {
+  position: relative;
+  min-width: 0;
+  padding-left: 32px;
+}
+
+.formWrapper::before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  left: 0;
+  width: 1px;
+  background: #d4dae3;
+}
+
+.formCard {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  max-width: 620px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #dce2e7;
+  border-radius: 26px;
+  box-shadow: 0 12px 35px #101b380c;
+}
+
+/* Pronto branding corners */
+
+.formTopCorner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(
+    circle at bottom left,
+    transparent 69%,
+    #ed001b 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.formBottomCorner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(
+    circle at top right,
+    transparent 69%,
+    #101b48 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.formHeading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  color: #101b38;
+}
+
+.formHeading h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.formHeading > svg {
+  flex-shrink: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* =========================
+   INPUT FIELDS
+========================= */
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 52px;
+  padding: 0 17px;
+  background: #ffffff;
+  border: 1.5px solid #c7cedb;
+  border-radius: 14px;
+  color: #101b48;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.inputGroup:focus-within {
+  border-color: #087c19;
+  box-shadow: 0 0 0 3px #087c1910;
+}
+
+.inputGroup > svg {
+  flex-shrink: 0;
+}
+
+.inputGroup input,
+.inputGroup textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #101b38;
+  font: inherit;
+  font-size: 15px;
+}
+
+.inputGroup input {
+  min-height: 50px;
+}
+
+.inputGroup input::placeholder,
+.inputGroup textarea::placeholder {
+  color: #465065;
+  opacity: 1;
+}
+
+.messageGroup {
+  align-items: flex-start;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  min-height: 130px;
+}
+
+.messageGroup textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 8px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 17px;
+  background: linear-gradient(
+    110deg,
+    #0b941b,
+    #076510
+  );
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 15px #087c1920;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px #087c1930;
+}
+
+.submitButton:active {
+  transform: translateY(0);
+}
+
+.submitButton:focus-visible,
+.contactButton:focus-visible {
+  outline: 3px solid #75c780;
+  outline-offset: 3px;
+}
+
+.formError {
+  margin: 0;
+  color: #c51c27;
+  font-size: 13px;
+}
+
+.formNote {
+  margin: -4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #667085;
+}
+
+/* =========================
+   BOTTOM FEATURES
+========================= */
+
+.featuresBar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  margin-top: 36px;
+  padding: 20px 24px;
+  border: 1px solid #dce2e7;
+  border-radius: 26px;
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #f2f8f3
+  );
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 4px 20px;
+  color: #101b38;
+}
+
+.featureItem:not(:last-child) {
+  border-right: 1px solid #cbd5d1;
+}
+
+.featureItem > svg {
+  flex-shrink: 0;
+}
+
+.featureContent h3 {
+  margin: 0 0 4px;
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-weight: 750;
+  color: #087c19;
+}
+
+.featureContent p {
+  margin: 0;
+  font-size: 14px;
+  color: #344054;
+}
+
+/* =========================
+   BOTTOM WAVE
+========================= */
+
+.bottomWave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  pointer-events: none;
+}
+
+.bottomWave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+  .contactGrid {
+    gap: 25px;
+  }
+
+  .formWrapper {
+    padding-left: 22px;
+  }
+
+  .formCard {
+    padding: 24px;
+  }
+
+  .contactCard {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .contactIcon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .contactContent {
+    padding-left: 10px;
+  }
+
+  .contactContent h3 {
+    font-size: 17px;
+  }
+
+  .contactButton {
+    min-width: 105px;
+    padding: 10px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .featureItem {
+    padding-inline: 12px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .formWrapper {
+    padding-left: 0;
+  }
+
+  .formWrapper::before {
+    display: none;
+  }
+
+  .formCard {
+    max-width: 100%;
+  }
+
+  .heading {
+    font-size: 46px;
+  }
+
+  .brandWatermark {
+    width: 280px;
+    top: 15%;
+  }
+
+  .featureItem {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .featureItem > svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .section {
+    padding: 24px 0 55px;
+  }
+
+  .contactGrid {
+    gap: 26px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    padding: 6px 13px;
+    margin-bottom: 15px;
+  }
+
+  .headingWrapper {
+    padding-left: 12px;
+  }
+
+  .heading {
+    font-size: clamp(27px, 7.6vw, 36px);
+    letter-spacing: -1px;
+  }
+
+  .highlight svg {
+    height: 9px;
+    bottom: -8px;
+  }
+
+  .description {
+    font-size: 14px;
+    margin: 20px 0;
+    line-height: 1.65;
+  }
+
+  .contactList {
+    gap: 9px;
+  }
+
+  .contactCard {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 11px 10px;
+    min-height: 72px;
+    border-radius: 14px;
+  }
+
+  .contactIcon {
+    width: 40px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  .contactIcon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .contactContent {
+    padding-left: 8px;
+  }
+
+  .contactContent h3 {
+    font-size: 14px;
+  }
+
+  .contactContent p {
+    font-size: 11px;
+  }
+
+  .contactButton {
+    min-width: auto;
+    padding: 9px 8px;
+    font-size: 11px;
+    gap: 5px;
+    border-radius: 9px;
+  }
+
+  .contactButton svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .formCard {
+    padding: 22px 17px;
+    border-radius: 20px;
+  }
+
+  .formHeading {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .formHeading h2 {
+    font-size: 23px;
+    letter-spacing: -0.7px;
+  }
+
+  .formHeading > svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .formTopCorner,
+  .formBottomCorner {
+    width: 55px;
+    height: 55px;
+  }
+
+  .form {
+    gap: 12px;
+  }
+
+  .inputGroup {
+    gap: 10px;
+    padding-inline: 13px;
+    border-radius: 12px;
+  }
+
+  .inputGroup input,
+  .inputGroup textarea {
+    font-size: 16px;
+  }
+
+  .inputGroup > svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .submitButton {
+    min-height: 52px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+
+  .submitButton svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .featuresBar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 24px;
+    padding: 15px 4px;
+    border-radius: 16px;
+  }
+
+  .featureItem {
+    gap: 9px;
+    padding: 4px 5px;
+  }
+
+  .featureItem > svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .featureContent h3 {
+    font-size: 12px;
+  }
+
+  .featureContent p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .brandWatermark {
+    width: 190px;
+    right: -45px;
+    opacity: 0.045;
+  }
+
+  .bottomWave {
+    height: 32px;
+  }
+}
+
+@media (max-width: 360px) {
+  .contactButton svg {
+    display: none;
+  }
+
+  .contactContent h3 {
+    font-size: 13px;
+  }
+
+  .contactCard {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactCard,
+  .contactButton,
+  .submitButton {
+    transition: none;
+  }
+
+  .contactCard:hover,
+  .submitButton:hover {
+    transform: none;
+  }
+}

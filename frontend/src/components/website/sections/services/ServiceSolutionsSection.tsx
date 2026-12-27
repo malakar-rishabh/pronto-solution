@@ -335,7 +335,7 @@ function ServiceSolutionsContent({
 
         {/* Dynamic Bottom Features */}
 
-        {service.features.length > 0 && (
+        {/* {service.features.length > 0 && (
           <div className={styles.featuresBar}>
             {service.features.map((feature) => {
               const Icon = featureIcons[feature.icon];
@@ -361,7 +361,7 @@ function ServiceSolutionsContent({
               );
             })}
           </div>
-        )}
+        )} */}
       </Container>
 
       {/* Decorative Bottom Wave */}
