@@ -1,17 +1,19 @@
+import { notFound } from "next/navigation";
 
-import BatterySolutionsSection from "@/components/website/sections/battery-solutions/BatterySolutionsSection";
+import ServiceSolutionsSection from
+  "@/components/website/sections/services/ServiceSolutionsSection";
+
+import {
+  serviceSolutions,
+  getServiceSolution,
+} from "@/data/service-solutions.data";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [
-    { slug: "lithium-batteries" },
-    { slug: "solar-inverters" },
-    { slug: "solar-power-plants" },
-    { slug: "solar-street-lights" },
-    { slug: "residential-solar" },
-    { slug: "commercial-industrial-solar" },
-  ];
+  return serviceSolutions.map((service) => ({
+    slug: service.slug,
+  }));
 }
 
 interface ServicePageProps {
@@ -25,22 +27,13 @@ export default async function ServicePage({
 }: ServicePageProps) {
   const { slug } = await params;
 
-  if (slug === "lithium-batteries") {
-    return <BatterySolutionsSection />;
+  const service = getServiceSolution(slug);
+
+  if (!service) {
+    notFound();
   }
 
-  const title = slug
-    .split("-")
-    .map(
-      (word) =>
-        word.charAt(0).toUpperCase() + word.slice(1)
-    )
-    .join(" ");
-
   return (
-    <main style={{ padding: "80px 24px" }}>
-      <h1>{title}</h1>
-      <p>Detailed information coming soon.</p>
-    </main>
+    <ServiceSolutionsSection service={service} />
   );
 }

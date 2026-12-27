@@ -4,6 +4,7 @@ export interface Battery {
   description: string;
   image: string;
   href: string;
+  popular?: boolean;
 }
 
 export const batteries: Battery[] = [
@@ -13,6 +14,7 @@ export const batteries: Battery[] = [
     description: "Maintenance-free and reliable.",
     image: "/images/batteries/Lead-Acid.png",
     href: "/services/lithium-batteries/lead-acid-smf",
+    popular: true,
   },
   {
     id: 3,
@@ -21,6 +23,7 @@ export const batteries: Battery[] = [
       "Space-saving battery for modern homes.",
     image: "/images/batteries/Lithium-Wall-Mount.png",
     href: "/services/lithium-batteries/lithium-wall-mount",
+    popular: true,
   },
   {
     id: 5,

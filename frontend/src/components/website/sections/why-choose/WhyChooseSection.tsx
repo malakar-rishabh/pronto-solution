@@ -56,7 +56,7 @@ export default function WhyChooseSection() {
 
                         <div className="why-choose-image-wrapper">
                             <Image
-                                src={getImagePath("/images/why-choose/solar-engineer.png")}
+                                src={getImagePath("/images/why-choose/Pronto-Powering-the-Future.png")}
                                 alt="Pronto solar energy engineer"
                                 fill
                                 className="why-choose-image"

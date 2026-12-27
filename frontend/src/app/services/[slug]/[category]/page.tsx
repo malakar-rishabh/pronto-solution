@@ -1,17 +1,17 @@
 import { notFound } from "next/navigation";
 
-import ProductCatalog from "@/components/website/sections/product-catalog/ProductCatalog";
+import ProductCatalog from
+  "@/components/website/sections/product-catalog/ProductCatalog";
 
 import { productCategories } from "@/data/products.data";
 
-import { batteries } from "@/data/batteries.data";
-
 export const dynamicParams = false;
 
+// Generate all battery and inverter category routes
 export function generateStaticParams() {
-  return batteries.map((battery) => ({
-    slug: "lithium-batteries",
-    category: battery.href.split("/").filter(Boolean).pop()!,
+  return productCategories.map((category) => ({
+    slug: category.serviceSlug,
+    category: category.slug,
   }));
 }
 
@@ -22,15 +22,27 @@ interface CategoryPageProps {
   }>;
 }
 
+// Reusable category lookup
+function getProductCategory(
+  slug: string,
+  category: string
+) {
+  return productCategories.find(
+    (item) =>
+      item.serviceSlug === slug &&
+      item.slug === category
+  );
+}
+
+// Dynamic SEO metadata
 export async function generateMetadata({
   params,
 }: CategoryPageProps) {
   const { slug, category } = await params;
 
-  const categoryData = productCategories.find(
-    (item) =>
-      item.serviceSlug === slug &&
-      item.slug === category
+  const categoryData = getProductCategory(
+    slug,
+    category
   );
 
   if (!categoryData) {
@@ -45,15 +57,15 @@ export async function generateMetadata({
   };
 }
 
+// Dynamic product catalog
 export default async function CategoryPage({
   params,
 }: CategoryPageProps) {
   const { slug, category } = await params;
 
-  const categoryData = productCategories.find(
-    (item) =>
-      item.serviceSlug === slug &&
-      item.slug === category
+  const categoryData = getProductCategory(
+    slug,
+    category
   );
 
   if (!categoryData) {

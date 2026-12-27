@@ -773,3 +773,353 @@
     transform: none;
   }
 }
+/* ==========================================
+   SEARCH AND FILTER TOOLBAR
+========================================== */
+
+.catalogToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0 22px;
+}
+
+.resultCount {
+  color: #475569;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.resultCount strong {
+  color: #101a35;
+  font-weight: 800;
+}
+
+.toolbarActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================
+   SEARCH BOX
+========================================== */
+
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 300px;
+  height: 46px;
+
+  background: #ffffff;
+  border: 1px solid #c8e5d3;
+  border-radius: 11px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.searchBox:focus-within {
+  border-color: #087c22;
+  box-shadow: 0 0 0 3px #087c2210;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+
+  color: #087c22;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  padding: 0 36px 0 44px;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font-family: inherit;
+  font-size: 14px;
+  color: #101a35;
+}
+
+.searchInput::placeholder {
+  color: #64748b;
+}
+
+.searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearSearch {
+  position: absolute;
+  right: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+
+  color: #64748b;
+  cursor: pointer;
+}
+
+.clearSearch:hover {
+  background: #e8f7ed;
+  color: #087c22;
+}
+
+/* ==========================================
+   FILTER AND SORT DROPDOWN
+========================================== */
+
+.sortBox {
+  position: relative;
+  min-width: 170px;
+}
+
+.sortSelect {
+  appearance: none;
+
+  width: 100%;
+  height: 46px;
+
+  padding: 0 35px 0 14px;
+
+  background: #ffffff;
+  border: 1px solid #c8e5d3;
+  border-radius: 11px;
+
+  color: #101a35;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+}
+
+.sortSelect:hover {
+  border-color: #77c68b;
+}
+
+.sortSelect:focus {
+  border-color: #087c22;
+  box-shadow: 0 0 0 3px #087c2210;
+}
+
+.sortIcon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+
+  transform: translateY(-50%);
+
+  color: #087c22;
+  pointer-events: none;
+}
+
+/* ==========================================
+   POPULAR BADGE
+========================================== */
+
+.popularBadge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+
+  gap: 5px;
+
+  margin-bottom: 10px;
+  padding: 5px 10px;
+
+  background: linear-gradient(
+    135deg,
+    #159b35,
+    #087c22
+  );
+
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  border-radius: 30px;
+}
+
+.popularBadge svg {
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   EMPTY SEARCH STATE
+========================================== */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 280px;
+  padding: 35px 20px;
+
+  background: #ffffff80;
+  border: 1px dashed #c8e5d3;
+  border-radius: 20px;
+
+  color: #087c22;
+  text-align: center;
+}
+
+.emptyState h3 {
+  margin: 15px 0 8px;
+
+  color: #101a35;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.emptyState p {
+  margin: 0;
+
+  color: #475569;
+  font-size: 14px;
+}
+
+.emptyState button {
+  margin-top: 20px;
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #087c22;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.emptyState button:hover {
+  background: #065e19;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  .catalogToolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .toolbarActions {
+    width: 100%;
+  }
+
+  .searchBox {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .sortBox {
+    min-width: 155px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .catalogToolbar {
+    margin: 18px 0;
+    gap: 12px;
+  }
+
+  .resultCount {
+    font-size: 13px;
+  }
+
+  .toolbarActions {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+    width: 100%;
+  }
+
+  .searchBox {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+  }
+
+  .searchInput {
+    font-size: 14px;
+  }
+
+  .sortBox {
+    min-width: 0;
+  }
+
+  .sortSelect {
+    width: 100%;
+    height: 42px;
+
+    padding-left: 10px;
+    padding-right: 28px;
+
+    font-size: 12px;
+  }
+
+  .sortIcon {
+    right: 9px;
+    width: 15px;
+  }
+
+  .popularBadge {
+    padding: 4px 8px;
+    margin-bottom: 8px;
+
+    font-size: 10px;
+  }
+
+  .emptyState {
+    min-height: 240px;
+  }
+
+  .emptyState h3 {
+    font-size: 19px;
+  }
+}
