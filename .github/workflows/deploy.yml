@@ -41,6 +41,10 @@ jobs:
         run: npm ci
 
       - name: Build Next.js website
+        env:
+          NEXT_PUBLIC_PHONE_NUMBER: ${{ vars.NEXT_PUBLIC_PHONE_NUMBER }}
+          NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
         run: npm run build
 
       - name: Upload static website
