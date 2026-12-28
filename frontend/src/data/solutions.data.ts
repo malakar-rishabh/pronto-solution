@@ -10,7 +10,7 @@ export const solutions: Solution[] = [
     description:
       "Reduce electricity bills and enjoy reliable power.",
     image: "/images/solutions/home.webp",
-    href: "/services/residential-solar",
+    href: "/solutions/home",
     icon: "home",
   },
   {
@@ -19,7 +19,7 @@ export const solutions: Solution[] = [
     description:
       "Reduce operating costs with smart energy.",
     image: "/images/solutions/business.webp",
-    href: "/services/commercial-solar",
+    href: "/solutions/business",
     icon: "business",
   },
   {
@@ -28,7 +28,7 @@ export const solutions: Solution[] = [
     description:
       "Reliable power for large-scale operations.",
     image: "/images/solutions/industry.webp",
-    href: "/services/commercial-solar",
+    href: "/solutions/industry",
     icon: "industry",
   },
   {
@@ -37,7 +37,7 @@ export const solutions: Solution[] = [
     description:
       "Efficient and sustainable solar lighting.",
     image: "/images/solutions/outdoor-lighting.webp",
-    href: "/services/solar-street-lights",
+    href: "/solutions/outdoor-lighting",
     icon: "lighting",
   },
 ];
