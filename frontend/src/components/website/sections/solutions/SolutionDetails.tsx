@@ -21,6 +21,7 @@ import {
 
 import Container from "@/components/common/Container";
 import { getImagePath } from "@/utils/getImagePath";
+import { productQualityMap } from "@/data/product-quality";
 
 import type { SolutionDetail } from "@/types/solution.types";
 
@@ -80,7 +81,7 @@ export default function SolutionDetails({
   solution,
 }: Props) {
   const Icon = solutionIcons[solution.icon];
-
+  const qualityData = productQualityMap[solution.icon];
   return (
     <main className={styles.page}>
       <Container>
@@ -217,14 +218,11 @@ export default function SolutionDetails({
               </div>
             </section>
 
-            {(
-              solution.icon === "home" ||
-              solution.icon === "business" ||
-              solution.icon === "industry" ||
-              solution.icon === "lighting"
-            ) && (
-                <ProductQualitySection data={solarPanelQuality} />
-              )}
+            {/* Dynamic Product Quality Section */}
+
+            {qualityData && (
+              <ProductQualitySection data={qualityData} />
+            )}
 
             {/* How It Works */}
 

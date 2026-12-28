@@ -16,6 +16,11 @@ import {
 import Container from "@/components/common/Container";
 import { getImagePath } from "@/utils/getImagePath";
 
+import ProductQualitySection from
+  "@/components/website/sections/product-quality/ProductQualitySection";
+
+import { productQualityMap } from "@/data/product-quality";
+
 import type {
   ServiceSolution,
 } from "@/data/service-solutions.data";
@@ -114,7 +119,7 @@ function ServiceSolutionsContent({
     setSortBy("default");
     setFilterBy("all");
   }
-
+  const qualityData = productQualityMap[service.slug];
   return (
     <section
       id={sectionId}
@@ -362,6 +367,9 @@ function ServiceSolutionsContent({
             })}
           </div>
         )} */}
+        {qualityData && (
+          <ProductQualitySection data={qualityData} />
+        )}
       </Container>
 
       {/* Decorative Bottom Wave */}

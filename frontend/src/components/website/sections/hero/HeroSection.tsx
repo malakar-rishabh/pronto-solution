@@ -35,7 +35,7 @@ export default function HeroSection() {
     <section className="hero-section">
       <div className="hero-background">
         <Image
-         src={getImagePath("/images/hero/solar-home.webp")}
+         src={getImagePath("/images/hero/solar-home.png")}
           alt="Modern home powered by Pronto solar energy"
           fill
           priority

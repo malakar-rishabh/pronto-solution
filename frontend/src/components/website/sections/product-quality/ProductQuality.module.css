@@ -794,3 +794,18 @@
     transform: none;
   }
 }
+
+.section {
+  background: transparent;
+  width: 100%;
+  padding: 48px 0;
+  min-width: 0;
+}
+
+.featureCard,
+.detailCard {
+  background: #ffffff;
+  border: 1px solid #e3ece6;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(16, 25, 54, 0.03);
+}
