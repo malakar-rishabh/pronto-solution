@@ -1,0 +1,834 @@
+.section {
+  --presence-green: #087c18;
+  --presence-dark-green: #075b0d;
+  --presence-navy: #101936;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 55px 0 28px;
+  background: #ffffff;
+  color: var(--presence-navy);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   BACKGROUND DECORATION
+========================= */
+
+.topDecoration {
+  position: absolute;
+  top: -180px;
+  left: -160px;
+  width: 550px;
+  height: 300px;
+  border-radius: 45%;
+  background: linear-gradient(135deg,
+      #b8e8b1,
+      #edf9e9);
+  transform: rotate(-22deg);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =========================
+   SECTION HEADING
+========================= */
+
+.sectionHeading {
+  max-width: 950px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.headingLine {
+  display: block;
+  width: 65px;
+  height: 5px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: var(--presence-green);
+}
+
+.sectionHeading h2 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 3.8vw, 58px);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+}
+
+.sectionHeading h2 span {
+  color: var(--presence-dark-green);
+}
+
+.sectionHeading p {
+  max-width: 850px;
+  margin: 0 auto;
+  font-size: clamp(14px, 1.4vw, 20px);
+  line-height: 1.65;
+}
+
+/* =========================
+   MAIN GRID
+========================= */
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 16px;
+}
+
+.globalSide {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* =========================
+   GLOBAL NETWORK IMAGE
+========================= */
+
+.globeVisual {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 440px;
+}
+
+.globeImage {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* =========================
+   GLOBAL STATISTICS
+========================= */
+
+.statisticsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  min-width: 0;
+}
+
+.statisticCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 95px;
+  padding: 15px;
+  border: 1px solid #e2eee3;
+  border-radius: 18px;
+  background: linear-gradient(110deg,
+      #f0faed,
+      #f8fafb);
+  box-shadow: 0 3px 10px #087c1808;
+  transition: transform 0.25s ease;
+}
+
+.statisticCard:hover {
+  transform: translateY(-3px);
+}
+
+.statisticIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  color: var(--presence-green);
+}
+
+.statisticContent {
+  min-width: 0;
+}
+
+.statisticContent strong {
+  display: block;
+  color: var(--presence-dark-green);
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.statisticContent span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================
+   PAN INDIA PRESENCE
+========================= */
+
+.indiaSide {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 18px;
+  padding-left: 28px;
+  border-left: 1px solid #d4e5d3;
+  min-width: 0;
+}
+
+.indiaContent {
+  min-width: 0;
+}
+
+.indiaHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.indiaHeading svg {
+  flex-shrink: 0;
+  color: var(--presence-green);
+}
+
+.indiaHeading h3 {
+  margin: 0;
+  font-size: clamp(21px, 1.9vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+}
+
+.indiaHeading h3 span {
+  color: var(--presence-dark-green);
+}
+
+.indiaDescription {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* =========================
+   INDIA NETWORK CARDS
+========================= */
+
+.presenceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.presenceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 135px;
+  padding: 18px 10px;
+  border: 1px solid #e7efe6;
+  border-radius: 18px;
+  background: linear-gradient(180deg,
+      #ffffff,
+      #f2f9f1);
+  box-shadow: 0 5px 14px #087c1809;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.presenceCard:hover {
+  transform: translateY(-4px);
+}
+
+.presenceCard svg {
+  margin-bottom: 12px;
+  color: var(--presence-green);
+}
+
+.presenceCard h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.presenceCard p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================
+   INDIA MAP
+========================= */
+
+.indiaVisual {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  min-width: 0;
+}
+
+.indiaImage {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* =========================
+   GLOBAL FOOTPRINT
+========================= */
+
+.footprint {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px;
+  border: 1px solid #e6eee6;
+  border-radius: 50px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px #087c1808;
+}
+
+.footprintTitle {
+  flex-shrink: 0;
+  padding: 17px 26px;
+  border-radius: 40px;
+  background: linear-gradient(135deg,
+      #087c18,
+      #075b0d);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.countriesWrapper {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.countriesWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.countriesTrack {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: max-content;
+  min-width: 100%;
+}
+
+.country {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  padding: 0 18px;
+  border-right: 1px solid #d6e7d4;
+  white-space: nowrap;
+}
+
+.countryFlag {
+  width: 40px;
+  height: 29px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.country span {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.moreCountries {
+  flex-shrink: 0;
+  margin: 0 10px 0 18px;
+  padding: 10px 15px;
+  border: 1px solid #dcebd9;
+  border-radius: 30px;
+  background: #edf8eb;
+  color: var(--presence-dark-green);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================
+   BOTTOM WAVE
+========================= */
+
+.bottomWave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 85px;
+  pointer-events: none;
+}
+
+.bottomWave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   LAPTOP RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+  .mainGrid {
+    gap: 20px;
+  }
+
+  .globalSide {
+    gap: 12px;
+  }
+
+  .indiaSide {
+    padding-left: 20px;
+    gap: 12px;
+  }
+
+  .statisticCard {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .statisticIcon {
+    width: 36px;
+  }
+
+  .statisticIcon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .statisticContent span {
+    font-size: 12px;
+  }
+
+  .footprintTitle {
+    font-size: 16px;
+    padding: 15px 20px;
+  }
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .globalSide {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .indiaSide {
+    grid-template-columns: 1.2fr 1fr;
+    border-left: none;
+    border-top: 1px solid #d4e5d3;
+    padding: 30px 0 0;
+    gap: 24px;
+  }
+
+  .globeVisual {
+    height: 350px;
+  }
+
+  .indiaVisual {
+    height: 350px;
+  }
+
+  .statisticCard {
+    min-height: 80px;
+  }
+
+  .statisticContent strong {
+    font-size: 30px;
+  }
+
+  .statisticContent span {
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .section {
+    padding: 35px 0 20px;
+  }
+
+  .sectionHeading {
+    margin-bottom: 20px;
+  }
+
+  .sectionHeading h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+
+  .sectionHeading p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .headingLine {
+    width: 45px;
+    height: 4px;
+  }
+
+  .globalSide {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .globeVisual {
+    height: 240px;
+  }
+
+  .statisticsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .statisticCard {
+    min-height: 85px;
+    padding: 12px 10px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+
+  .statisticIcon {
+    width: 28px;
+  }
+
+  .statisticIcon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .statisticContent strong {
+    font-size: clamp(21px, 5.8vw, 27px);
+  }
+
+  .statisticContent span {
+    font-size: 11px;
+  }
+
+  .indiaSide {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding-top: 24px;
+  }
+
+  .indiaHeading {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .indiaHeading h3 {
+    font-size: 24px;
+  }
+
+  .indiaHeading svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .indiaDescription {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .presenceGrid {
+    gap: 12px;
+  }
+
+  .presenceCard {
+    min-height: 120px;
+    border-radius: 14px;
+  }
+
+  .presenceCard svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .presenceCard h4 {
+    font-size: 14px;
+  }
+
+  .presenceCard p {
+    font-size: 12px;
+  }
+
+  .indiaVisual {
+    height: 290px;
+  }
+
+  .mainGrid {
+    margin-bottom: 12px;
+    gap: 25px;
+  }
+
+  .footprint {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .footprintTitle {
+    text-align: center;
+    font-size: 16px;
+    padding: 12px 18px;
+  }
+
+  .countriesWrapper {
+    width: 100%;
+  }
+
+  .country {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .countryFlag {
+    width: 32px;
+    height: 24px;
+  }
+
+  .country span {
+    font-size: 12px;
+  }
+
+  .bottomWave {
+    height: 45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .statisticCard,
+  .presenceCard {
+    transition: none;
+  }
+
+  .statisticCard:hover,
+  .presenceCard:hover {
+    transform: none;
+  }
+}
+
+/* =========================
+   GLOBAL FOOTPRINT SLIDER
+========================= */
+
+.footprint {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #e6eee6;
+  border-radius: 50px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px #087c1808;
+  overflow: hidden;
+}
+
+/* Fixed Heading */
+
+.footprintTitle {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  padding: 17px 26px;
+  border-radius: 40px;
+  background: linear-gradient(135deg,
+      #087c18,
+      #075b0d);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Slider Wrapper */
+
+.countriesWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+
+  mask-image: linear-gradient(to right,
+      transparent,
+      #000 3%,
+      #000 97%,
+      transparent);
+}
+
+/* Moving Track */
+
+.countriesTrack {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: countriesScroll 60s linear infinite;
+  will-change: transform;
+}
+
+/* Duplicate Groups */
+
+.countriesGroup {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Individual Country */
+
+.country {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 5px 24px;
+  border-right: 1px solid #d6e7d4;
+  white-space: nowrap;
+}
+
+/* Country Flag */
+
+.countryFlag {
+  width: 44px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.country span {
+  font-size: 15px;
+  font-weight: 700;
+  color: #101936;
+}
+
+/* Infinite Right-to-Left Animation */
+
+@keyframes countriesScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+  .footprintTitle {
+    font-size: 16px;
+    padding: 14px 20px;
+  }
+
+  .country {
+    padding: 5px 18px;
+  }
+
+  .country span {
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .footprint {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .footprintTitle {
+    text-align: center;
+    font-size: 16px;
+    padding: 12px 18px;
+  }
+
+  .countriesWrapper {
+    flex: none;
+    width: 100%;
+  }
+
+  .country {
+    padding: 5px 14px;
+    gap: 8px;
+  }
+
+  .countryFlag {
+    width: 34px;
+    height: 26px;
+  }
+
+  .country span {
+    font-size: 13px;
+  }
+
+  .countriesTrack {
+    animation-duration: 45s;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .countriesTrack {
+    animation: none;
+  }
+
+  .countriesWrapper {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .countriesGroup[aria-hidden="true"] {
+    display: none;
+  }
+}
+/* Final footprint spacing */
+.footprint { margin: 0; padding: 8px 10px; }
+@media (max-width: 1024px) { .section { padding-bottom: 24px; } }
+@media (max-width: 600px) { .section { padding-bottom: 20px; } .footprint { padding: 8px; } }

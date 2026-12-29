@@ -16,12 +16,6 @@ export const batteryQuality: ProductQuality = {
         "Designed for efficient energy storage and usage.",
       icon: "efficiency",
     },
-    // {
-    //   title: "Advanced Safety",
-    //   description:
-    //     "Safety features based on battery technology.",
-    //   icon: "shield",
-    // },
     {
       title: "Long Service Life",
       description:
@@ -33,6 +27,18 @@ export const batteryQuality: ProductQuality = {
       description:
         "Maintenance requirements based on battery type.",
       icon: "maintenance",
+    },
+    {
+      title: "Smart Battery Management",
+      description:
+        "Intelligent battery management and protection on supported lithium battery models.",
+      icon: "shield",
+    },
+    {
+      title: "Remote Monitoring System (RMS)",
+      description:
+        "Monitor battery charge, voltage, temperature and performance remotely on supported models.",
+      icon: "monitoring",
     },
   ],
 
@@ -91,7 +97,7 @@ export const batteryQuality: ProductQuality = {
     },
   ],
 
-   // Add only verified product certifications.
+  // Add only verified product certifications.
   certifications: [
     {
       name: "TÜV Certified",

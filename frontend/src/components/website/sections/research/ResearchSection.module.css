@@ -1,0 +1,496 @@
+.section {
+  position: relative;
+  padding: 60px 0 65px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 48%,
+    #f4faf4 100%
+  );
+}
+
+/* ==============================
+   RESEARCH SECTION
+================================ */
+
+.researchGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 42px;
+}
+
+.researchVisual {
+  position: relative;
+  min-width: 0;
+  padding-right: 8px;
+  padding-bottom: 5px;
+  background: linear-gradient(
+    135deg,
+    #a5db69,
+    #187516
+  );
+  border-radius: 24px 24px 110px 24px;
+  overflow: hidden;
+}
+
+.researchImageWrapper {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  border-radius: 20px 20px 105px 20px;
+}
+
+.researchImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.researchContent {
+  min-width: 0;
+}
+
+/* ==============================
+   SECTION HEADINGS
+================================ */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 15px;
+  color: #101936;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+.eyebrow span {
+  display: block;
+  width: 55px;
+  height: 3px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #b5e3a0,
+    #167321
+  );
+}
+
+.heading {
+  margin: 0 0 18px;
+  color: #101936;
+  font-size: clamp(32px, 3.3vw, 54px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.heading span,
+.expertHeading span {
+  color: #167321;
+}
+
+.description {
+  margin: 0;
+  color: #4b5563;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* ==============================
+   RESEARCH FEATURE ICONS
+================================ */
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 32px;
+}
+
+.featureCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.featureCard:not(:last-child) {
+  border-right: 1px solid #d4dfd5;
+}
+
+.featureIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  color: #167321;
+  background: radial-gradient(
+    circle,
+    #e5f5df,
+    #f5faf2
+  );
+}
+
+.featureCard h3 {
+  margin: 0;
+  color: #101936;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+/* ==============================
+   EXPERT TEAM SECTION
+================================ */
+
+.expertGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-top: 45px;
+}
+
+.expertContent {
+  min-width: 0;
+}
+
+.expertHeading {
+  margin: 0 0 15px;
+  color: #101936;
+  font-size: clamp(28px, 2.7vw, 43px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.expertContent .description {
+  font-size: 16px;
+}
+
+.expertImageWrapper {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  aspect-ratio: 1.7;
+  overflow: hidden;
+  border-radius: 65px 22px 22px 22px;
+}
+
+.expertImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==============================
+   EXPERT STATISTICS
+================================ */
+
+.statisticsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d7e7d5;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(24, 95, 28, 0.04);
+}
+
+.statisticCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 105px;
+  padding: 18px 12px;
+}
+
+.statisticCard:nth-child(odd) {
+  border-right: 1px solid #d7e7d5;
+}
+
+.statisticCard:nth-child(-n + 2) {
+  border-bottom: 1px solid #d7e7d5;
+}
+
+.statisticIcon {
+  flex-shrink: 0;
+  color: #167321;
+}
+
+.statisticContent {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.statisticContent strong {
+  color: #116719;
+  font-size: clamp(24px, 2vw, 36px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.statisticContent span {
+  color: #101936;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   BOTTOM GREEN WAVE
+================================ */
+
+.bottomDecoration {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 24px;
+  background: linear-gradient(
+    90deg,
+    #9bd968,
+    #208119,
+    #167321
+  );
+  clip-path: ellipse(55% 100% at 50% 100%);
+  pointer-events: none;
+}
+
+/* ==============================
+   LAPTOP RESPONSIVE
+================================ */
+
+@media (max-width: 1250px) {
+  .researchGrid {
+    gap: 28px;
+  }
+
+  .researchImageWrapper {
+    min-height: 340px;
+  }
+
+  .featureCard {
+    padding: 0 8px;
+  }
+
+  .featureCard h3 {
+    font-size: 13px;
+  }
+
+  .expertGrid {
+    gap: 18px;
+  }
+
+  .statisticCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .statisticIcon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 45px 0 50px;
+  }
+
+  .researchGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .researchImageWrapper {
+    min-height: 360px;
+  }
+
+  .featuresGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 0;
+    margin-top: 24px;
+  }
+
+  .featureCard:nth-child(2) {
+    border-right: none;
+  }
+
+  .featureIcon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 10px;
+  }
+
+  .expertGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 35px;
+  }
+
+  .statisticsGrid {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .statisticCard {
+    flex-direction: row;
+    align-items: center;
+    border: none !important;
+  }
+
+  .statisticCard:not(:last-child) {
+    border-right: 1px solid #d7e7d5 !important;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 30px 0 40px;
+  }
+
+  .researchGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .researchContent {
+    order: -1;
+  }
+
+  .researchVisual {
+    border-radius: 18px 18px 65px 18px;
+  }
+
+  .researchImageWrapper {
+    min-height: 0;
+    aspect-ratio: 1.4;
+    border-radius: 16px 16px 60px 16px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .eyebrow span {
+    width: 35px;
+  }
+
+  .heading {
+    font-size: 34px;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .featuresGrid {
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .featureCard {
+    padding: 16px 10px;
+    border: 1px solid #e0eae0 !important;
+    border-radius: 14px;
+    background: #ffffff;
+  }
+
+  .featureCard h3 {
+    font-size: 13px;
+  }
+
+  .featureIcon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .featureIcon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .expertGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .expertHeading {
+    font-size: 30px;
+  }
+
+  .expertContent .description {
+    font-size: 14px;
+  }
+
+  .expertImageWrapper {
+    min-height: 0;
+    aspect-ratio: 1.5;
+    border-radius: 40px 18px 18px 18px;
+  }
+
+  .statisticsGrid {
+    grid-column: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .statisticCard {
+    min-height: 90px;
+    padding: 14px 8px;
+    gap: 10px;
+    border: none !important;
+  }
+
+  .statisticCard:nth-child(odd) {
+    border-right: 1px solid #d7e7d5 !important;
+  }
+
+  .statisticCard:nth-child(even) {
+    border-right: none !important;
+  }
+
+  .statisticCard:nth-child(-n + 2) {
+    border-bottom: 1px solid #d7e7d5 !important;
+  }
+
+  .statisticContent strong {
+    font-size: 26px;
+  }
+
+  .statisticContent span {
+    font-size: 11px;
+  }
+
+  .bottomDecoration {
+    height: 14px;
+  }
+}

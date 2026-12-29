@@ -15,6 +15,7 @@ import {
   Phone,
   CheckCircle2,
   ArrowRight,
+  MonitorSmartphone,
 } from "lucide-react";
 
 import { FaWhatsapp } from "react-icons/fa";
@@ -35,6 +36,7 @@ const qualityIcons = {
   maintenance: Settings,
   battery: BatteryCharging,
   energy: Zap,
+  monitoring: MonitorSmartphone,
 };
 
 interface ProductQualitySectionProps {

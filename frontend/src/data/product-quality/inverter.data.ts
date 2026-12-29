@@ -34,6 +34,12 @@ export const inverterQuality: ProductQuality = {
         "Supports compatible solar power systems.",
       icon: "weather",
     },
+    {
+      title: "Remote Monitoring System (RMS)",
+      description:
+        "Monitor solar generation, energy consumption and inverter performance remotely on supported models.",
+      icon: "monitoring",
+    },
   ],
 
   specifications: [
@@ -88,7 +94,7 @@ export const inverterQuality: ProductQuality = {
     },
   ],
 
-   // Add only verified product certifications.
+  // Add only verified product certifications.
   certifications: [
     {
       name: "TÜV Certified",

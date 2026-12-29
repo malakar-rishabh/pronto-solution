@@ -34,6 +34,12 @@ export const streetLightQuality: ProductQuality = {
         "Designed for convenient servicing.",
       icon: "maintenance",
     },
+    {
+      title: "Remote Monitoring System (RMS)",
+      description:
+        "Remotely monitor lighting status, battery health and system performance on supported models.",
+      icon: "monitoring",
+    },
   ],
 
   specifications: [
@@ -88,7 +94,7 @@ export const streetLightQuality: ProductQuality = {
     },
   ],
 
-   // Add only verified product certifications.
+  // Add only verified product certifications.
   certifications: [
     {
       name: "TÜV Certified",

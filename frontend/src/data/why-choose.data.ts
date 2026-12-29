@@ -15,12 +15,19 @@ export const whyChooseBenefits: WhyChooseBenefit[] = [
       "Lower energy bills and long-term savings.",
     icon: "rupee",
   },
+  // {
+  //   id: 3,
+  //   title: "Sustainable & Eco-Friendly",
+  //   description:
+  //     "Clean energy for a greener tomorrow.",
+  //   icon: "leaf",
+  // },
   {
-    id: 3,
-    title: "Sustainable & Eco-Friendly",
+    id: 4,
+    title: "Remote Monitoring System",
     description:
-      "Clean energy for a greener tomorrow.",
-    icon: "leaf",
+      "Monitor energy generation and system performance anytime, anywhere on supported systems.",
+    icon: "monitoring",
   },
 ];
 
@@ -32,9 +39,9 @@ export const whyChooseContent = {
   highlightedTitle: "Solar & Power Solutions.",
 
   description:
-    "We deliver reliable, cost-effective, and future-ready energy solutions with a focus on quality, safety, and long-term value.",
+    "We deliver reliable, cost-effective, and future-ready energy solutions with smart remote monitoring and a focus on quality, safety, and long-term value.",
 
-  image: "/images/why-choose/solar-engineer.webp",
+  image: "/images/why-choose/Pronto-Powering-the-Future.png",
 
-  imageAlt: "Pronto Solutions engineer at a solar power plant",
+  imageAlt: "Pronto Solutions solar and power solutions",
 };

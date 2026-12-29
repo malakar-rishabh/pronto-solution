@@ -7,6 +7,9 @@ import WhyChooseSection from "@/components/website/sections/why-choose/WhyChoose
 import SavingsCalculatorSection from "@/components/website/sections/savings-calculator/SavingsCalculatorSection";
 import CompletedProjectsSection from "@/components/website/sections/completed-projects/CompletedProjectsSection";
 import HowItWorksSection from "@/components/website/sections/how-it-works/HowItWorksSection";
+import GlobalPresenceSection from "@/components/website/sections/global-presence/GlobalPresenceSection";
+import ResearchSection from "@/components/website/sections/research/ResearchSection";
+
 export default function HomePage() {
   return (
     <>
@@ -14,8 +17,10 @@ export default function HomePage() {
       <ServicesSection />
       <SolutionsSection />
       <WhyChooseSection />
+      <GlobalPresenceSection />
       <SavingsCalculatorSection />
       <CompletedProjectsSection />
+      <ResearchSection />
       <HowItWorksSection />
       <CTASection />
       <StatsSection />

@@ -2,6 +2,7 @@ import {
   ShieldCheck,
   IndianRupee,
   Leaf,
+  MonitorSmartphone,
 } from "lucide-react";
 
 import type { WhyChooseBenefit } from "@/types/why-choose.types";
@@ -10,6 +11,7 @@ const benefitIcons = {
   shield: ShieldCheck,
   rupee: IndianRupee,
   leaf: Leaf,
+  monitoring: MonitorSmartphone,
 };
 
 interface WhyChooseCardProps {
@@ -30,7 +32,11 @@ export default function WhyChooseCard({
             : ""
         }`}
       >
-        <Icon size={38} strokeWidth={2} aria-hidden="true" />
+        <Icon
+          size={38}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
       </div>
 
       <h3>{benefit.title}</h3>

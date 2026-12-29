@@ -3,81 +3,83 @@ import Container from "@/components/common/Container";
 import WhyChooseCard from "./WhyChooseCard";
 
 import {
-    whyChooseBenefits,
-    whyChooseContent,
+  whyChooseBenefits,
+  whyChooseContent,
 } from "@/data/why-choose.data";
 
 import { getImagePath } from "@/utils/getImagePath";
 
 export default function WhyChooseSection() {
-    return (
-        <section
-            id="why-choose"
-            className="why-choose-section"
-            aria-labelledby="why-choose-heading"
-        >
-            <Container>
-                <div className="why-choose-grid">
+  return (
+    <section
+      id="why-choose"
+      className="why-choose-section"
+      aria-labelledby="why-choose-heading"
+    >
+      <Container>
+        <div className="why-choose-grid">
 
-                    {/* Left Side Content */}
-                    <div className="why-choose-content">
+          {/* Left Side Content */}
 
-                        <div className="why-choose-eyebrow">
-                            <span />
-                            {whyChooseContent.eyebrow}
-                        </div>
+          <div className="why-choose-content">
 
-                        <h2 id="why-choose-heading">
-                            {whyChooseContent.title}
+            <div className="why-choose-eyebrow">
+              <span />
+              {whyChooseContent.eyebrow}
+            </div>
 
-                            <span>
-                                {whyChooseContent.highlightedTitle}
-                            </span>
-                        </h2>
+            <h2 id="why-choose-heading">
+              {whyChooseContent.title}{" "}
+              <span>
+                {whyChooseContent.highlightedTitle}
+              </span>
+            </h2>
 
-                        <p className="why-choose-description">
-                            {whyChooseContent.description}
-                        </p>
+            <p className="why-choose-description">
+              {whyChooseContent.description}
+            </p>
 
-                        {/* Benefit Cards */}
-                        <div className="why-choose-cards">
-                            {whyChooseBenefits.map((benefit) => (
-                                <WhyChooseCard
-                                    key={benefit.id}
-                                    benefit={benefit}
-                                />
-                            ))}
-                        </div>
+            {/* Dynamic Benefit Cards */}
 
-                    </div>
+            <div className="why-choose-cards">
+              {whyChooseBenefits.map((benefit) => (
+                <WhyChooseCard
+                  key={benefit.id}
+                  benefit={benefit}
+                />
+              ))}
+            </div>
 
-                    {/* Right Side Image */}
-                    <div className="why-choose-visual">
+          </div>
 
-                        <div className="why-choose-image-wrapper">
-                            <Image
-                                src={getImagePath("/images/why-choose/Pronto-Powering-the-Future.png")}
-                                alt="Pronto solar energy engineer"
-                                fill
-                                className="why-choose-image"
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                            />
-                        </div>
+          {/* Right Side Image */}
 
-                        <div
-                            className="why-choose-decoration-top"
-                            aria-hidden="true"
-                        />
+          <div className="why-choose-visual">
 
-                        <div
-                            className="why-choose-decoration-bottom"
-                            aria-hidden="true"
-                        />
+            <div className="why-choose-image-wrapper">
+              <Image
+                src={getImagePath(whyChooseContent.image)}
+                alt={whyChooseContent.imageAlt}
+                fill
+                className="why-choose-image"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
 
-                    </div>
+            <div
+              className="why-choose-decoration-top"
+              aria-hidden="true"
+            />
 
-                </div>
-            </Container>
-        </section>
-    );
+            <div
+              className="why-choose-decoration-bottom"
+              aria-hidden="true"
+            />
+
+          </div>
+
+        </div>
+      </Container>
+    </section>
+  );
 }

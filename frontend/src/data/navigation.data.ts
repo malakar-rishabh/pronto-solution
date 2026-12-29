@@ -19,20 +19,14 @@ export const navigation = [
         label: "Street Lights",
         href: "/services/solar-street-lights",
       },
-    ],
-  },
-  {
-    label: "Solar Solutions",
-    href: "/#solutions",
-    children: [
       {
         label: "Solar Pumps",
         href: "/services/solar-pumps",
       },
-      {
-        label: "Solar Power Plants",
-        href: "/services/solar-power-plants",
-      },
+      // {
+      //   label: "Solar Power Plants",
+      //   href: "/services/solar-power-plants",
+      // },
       {
         label: "Residential Solar",
         href: "/services/residential-solar",
@@ -43,6 +37,13 @@ export const navigation = [
       },
     ],
   },
+  // {
+  //   label: "Solar Solutions",
+  //   href: "/#solutions",
+  //   children: [
+
+  //   ],
+  // },
   {
     label: "Services",
     href: "/services",
@@ -58,6 +59,20 @@ export const navigation = [
     ],
   },
   {
+    label: "Complaints & Warranty",
+    href: "https://prontorenewable.evidyam.in/index.php",
+    children: [
+      {
+        label: "Complaints",
+        href: "https://prontorenewables.com/prontocrm/customer_grievance.php",
+      },
+      {
+        label: "Warranty",
+        href: "https://prontorenewables.com/prontocrm/warranty_registration.php",
+      },
+    ],
+  },
+  {
     label: "About Us",
     href: "/about",
   },
@@ -69,4 +84,9 @@ export const navigation = [
     label: "Solar Calculator",
     href: "/#savings-calculator",
   },
+  {
+    label: "RMS",
+    href: "https://prontorenewable.evidyam.in/index.php",
+  },
+
 ];

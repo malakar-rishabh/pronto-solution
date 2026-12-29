@@ -4,7 +4,8 @@ export type QualityIcon =
   | "weather"
   | "maintenance"
   | "battery"
-  | "energy";
+  | "energy"
+  | "monitoring";
 
 export interface QualityFeature {
   title: string;

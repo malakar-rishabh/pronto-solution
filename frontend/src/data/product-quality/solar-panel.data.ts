@@ -30,6 +30,18 @@ export const solarPanelQuality: ProductQuality = {
         "Hassle-free and cost-effective operation.",
       icon: "maintenance",
     },
+    {
+      title: "Smart Energy Management",
+      description:
+        "Optimize solar energy generation with compatible energy management systems.",
+      icon: "energy",
+    },
+    {
+      title: "Remote Monitoring System (RMS)",
+      description:
+        "Monitor solar generation, energy usage and system performance remotely through compatible monitoring systems.",
+      icon: "monitoring",
+    },
   ],
 
   // Sample specifications — verify before publishing.
