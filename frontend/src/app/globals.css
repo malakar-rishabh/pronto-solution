@@ -2402,3 +2402,451 @@ img {
     transform: none;
   }
 }
+
+/* =========================================
+   FOOTER SOCIAL MEDIA
+========================================= */
+
+.footer-social-section {
+  margin-top: 0px;
+}
+
+.footer-social-section h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: inherit;
+}
+
+.footer-social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-social-links .footer-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2e8e4;
+
+  text-decoration: none;
+  flex-shrink: 0;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Original Social Media Colors */
+
+.footer-social-links .facebook {
+  color: #1877f2;
+}
+
+.footer-social-links .instagram {
+  color: #e4405f;
+}
+
+.footer-social-links .youtube {
+  color: #ff0000;
+}
+
+.footer-social-links .linkedin {
+  color: #0a66c2;
+}
+
+/* Hover Effects */
+
+.footer-social-links .footer-social-icon:hover {
+  transform: translateY(-4px);
+  color: #ffffff;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.footer-social-links .facebook:hover {
+  background: #1877f2;
+}
+
+.footer-social-links .instagram:hover {
+  background: linear-gradient(45deg,
+      #feda75,
+      #fa7e1e,
+      #d62976,
+      #962fbf,
+      #4f5bd5);
+}
+
+.footer-social-links .youtube:hover {
+  background: #ff0000;
+}
+
+.footer-social-links .linkedin:hover {
+  background: #0a66c2;
+}
+
+.footer-social-icon:focus-visible {
+  outline: 2px solid #16803c;
+  outline-offset: 4px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .footer-social-section {
+    margin-top: 18px;
+  }
+
+  .footer-social-links {
+    gap: 10px;
+  }
+
+  .footer-social-links .footer-social-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* =========================================
+   FOOTER DESKTOP ALIGNMENT
+========================================= */
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  align-items: start;
+  gap: 40px;
+}
+
+.footer-accordion-button {
+  display: none;
+}
+
+.footer-mobile-about {
+  display: none;
+}
+
+.footer-menu-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+}
+
+.footer-accordion-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TABLET VIEW
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .footer-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+
+}
+
+/* =========================================
+   MOBILE FOOTER
+========================================= */
+
+@media (max-width: 768px) {
+
+  .site-footer {
+    padding-top: 15px;
+    padding-bottom: 20px;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  /* Expandable Navigation */
+
+  .footer-menu {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: 1;
+
+    width: 100%;
+    padding: 0;
+    margin: 0;
+
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  .footer-desktop-heading {
+    display: none;
+  }
+
+  .footer-accordion-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 54px;
+    padding: 16px 0;
+
+    border: none;
+    background: transparent;
+    color: inherit;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .footer-accordion-button svg {
+    flex-shrink: 0;
+  }
+
+  .footer-menu-content {
+    display: none;
+    padding: 0 0 18px;
+    gap: 12px;
+  }
+
+  .footer-menu-content.footer-menu-open {
+    display: flex;
+  }
+
+  .footer-menu-content a {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* About Pronto - Left Side */
+
+  .footer-brand {
+    grid-column: 1;
+    grid-row: auto;
+    order: 2;
+
+    min-width: 0;
+    margin: 0;
+    padding-top: 22px;
+  }
+
+  .footer-logo {
+    display: none;
+  }
+
+  .footer-mobile-about {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* Let's Connect - Right Side */
+
+  .footer-connect {
+    grid-column: 2;
+    grid-row: auto;
+    order: 3;
+
+    min-width: 0;
+    margin: 0;
+    padding-top: 22px;
+  }
+
+  .footer-connect h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+
+  .footer-social-section {
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-social-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .footer-social-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer-connect-description {
+    display: none;
+  }
+
+  .footer-contact-button {
+    display: none;
+  }
+
+  /* Footer Bottom */
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+    text-align: center;
+  }
+
+  .footer-bottom p {
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .footer-bottom>div {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-bottom a {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE FOOTER - SOCIAL MEDIA ALIGNMENT
+========================================= */
+
+@media (max-width: 768px) {
+
+  .footer-content {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  /* Hide About Pronto on mobile */
+
+  .footer-brand {
+    display: none;
+  }
+
+  /* Center Let's Connect */
+
+  .footer-connect {
+    grid-column: 1 / -1;
+    order: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 24px 0 8px;
+    margin: 0;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .footer-connect h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+  }
+
+  /* Social Media Icons */
+
+  .footer-social-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-social-links {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .footer-social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .footer-social-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  /* Reduce unnecessary bottom spacing */
+
+  .footer-bottom {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
