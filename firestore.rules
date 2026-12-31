@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function visitor() {
+      return signedIn() &&
+        request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+    function staff() {
+      return signedIn() &&
+        request.auth.token.firebase.sign_in_provider == 'password' &&
+        exists(/databases/$(database)/documents/supportAgents/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/supportAgents/$(request.auth.uid)).data.enabled == true;
+    }
+    function owns(data) {
+      return visitor() && data.ownerUid == request.auth.uid;
+    }
+    function assigned(data) {
+      return staff() && data.agentUid == request.auth.uid;
+    }
+    function open(data) {
+      return data.status in ['waiting', 'active'];
+    }
+    function chat(id) {
+      return get(/databases/$(database)/documents/supportConversations/$(id)).data;
+    }
+
+    match /supportAgents/{uid} {
+      // Only Console/admin can create or modify an employee allowlist entry.
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+    match /supportConversations/{id} {
+      allow get, list: if owns(resource.data) ||
+        (staff() && (resource.data.status == 'waiting' ||
+                     resource.data.agentUid == request.auth.uid));
+      allow create: if visitor() &&
+        request.resource.data.keys().hasOnly([
+          'ownerUid', 'agentUid', 'status', 'context', 'createdAt', 'updatedAt'
+        ]) &&
+        request.resource.data.keys().hasAll([
+          'ownerUid', 'agentUid', 'status', 'context', 'createdAt', 'updatedAt'
+        ]) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.agentUid == null &&
+        request.resource.data.status == 'waiting' &&
+        request.resource.data.context is string &&
+        request.resource.data.context.size() <= 8000 &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if request.resource.data.updatedAt == request.time && (
+        // Only authorized employees can claim an unassigned waiting session.
+        (staff() && resource.data.status == 'waiting' &&
+          resource.data.agentUid == null &&
+          request.resource.data.status == 'active' &&
+          request.resource.data.agentUid == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'agentUid', 'updatedAt'])) ||
+        // A customer or assigned employee can close their open session.
+        ((owns(resource.data) || assigned(resource.data)) &&
+          open(resource.data) && request.resource.data.status == 'closed' &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'updatedAt']))
+      );
+      allow delete: if false;
+      match /messages/{messageId} {
+        allow get, list: if owns(chat(id)) || assigned(chat(id));
+        allow create: if signedIn() &&
+          request.resource.data.keys().hasOnly(['senderUid', 'role', 'text', 'createdAt']) &&
+          request.resource.data.keys().hasAll(['senderUid', 'role', 'text', 'createdAt']) &&
+          request.resource.data.senderUid == request.auth.uid &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.text is string &&
+          request.resource.data.text.size() > 0 &&
+          request.resource.data.text.size() <= 2000 &&
+          ((owns(chat(id)) && open(chat(id)) && request.resource.data.role == 'customer') ||
+           (assigned(chat(id)) && chat(id).status == 'active' && request.resource.data.role == 'agent'));
+        allow update, delete: if false;
+      }
+    }
+  }
+}

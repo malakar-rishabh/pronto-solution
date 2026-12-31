@@ -72,7 +72,7 @@ const footerMenus = [
             },
         ],
     },
-];
+]; 
 
 export default function Footer() {
     const [activeMenu, setActiveMenu] =

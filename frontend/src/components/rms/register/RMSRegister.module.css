@@ -1,0 +1,974 @@
+/* =========================================
+   RMS REGISTRATION PAGE
+========================================= */
+
+.page {
+    --green: #087510;
+    --dark-green: #06540c;
+    --navy: #101b35;
+
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: #ffffff;
+    color: var(--navy);
+}
+
+.page * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   LEFT VISUAL SECTION
+========================================= */
+
+.visualSection {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 100vh;
+
+    background: #eaf6ef;
+    overflow: hidden;
+}
+
+.visualImage {
+    object-fit: cover;
+    object-position: center;
+}
+
+.visualOverlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(239, 249, 244, 0.98) 0%,
+        rgba(239, 249, 244, 0.92) 25%,
+        rgba(239, 249, 244, 0.25) 45%,
+        transparent 65%
+    );
+}
+
+/* =========================================
+   PRONTO BRANDING
+========================================= */
+
+.brand {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 65px 30px 20px;
+}
+
+.logo {
+    display: block;
+
+    width: 320px;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.brandLine {
+    width: 200px;
+    height: 4px;
+
+    margin-top: 8px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #4a9e16,
+        transparent
+    );
+}
+
+.rmsBrand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-top: 38px;
+}
+
+.rmsBrand strong {
+    font-size: clamp(40px, 4.4vw, 65px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.brandDivider {
+    width: 2px;
+    height: 50px;
+
+    background: var(--green);
+}
+
+.rmsName {
+    font-size: clamp(16px, 1.7vw, 25px);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* =========================================
+   MONITORING FEATURES
+========================================= */
+
+.monitoringFeatures {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    padding: 35px 20px 40px;
+
+    background: linear-gradient(
+        145deg,
+        #329900,
+        #07540c
+    );
+
+    color: #ffffff;
+}
+
+.monitoringFeatures::before {
+    content: "";
+
+    position: absolute;
+    top: -25px;
+    left: 0;
+
+    width: 100%;
+    height: 30px;
+
+    background: #329900;
+
+    clip-path: polygon(
+        0 70%,
+        20% 25%,
+        40% 40%,
+        65% 80%,
+        85% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.monitoringFeature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    padding: 0 12px;
+
+    text-align: center;
+}
+
+.monitoringFeature:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.monitoringFeature span {
+    max-width: 125px;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* =========================================
+   RIGHT REGISTRATION SECTION
+========================================= */
+
+.registrationSection {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 40px clamp(30px, 4vw, 70px);
+
+    background: linear-gradient(
+        145deg,
+        #ffffff 70%,
+        #f0f9f1 100%
+    );
+
+    overflow: hidden;
+}
+
+.mobileBrand {
+    display: none;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.pageHeading {
+    margin-bottom: 36px;
+
+    text-align: center;
+}
+
+.pageHeading h1 {
+    margin: 0;
+
+    font-size: clamp(32px, 3.6vw, 55px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+
+    color: var(--navy);
+}
+
+.pageHeading h1 span {
+    color: var(--green);
+}
+
+.headingLine {
+    width: 85px;
+    height: 6px;
+
+    margin: 17px auto;
+
+    border-radius: 10px;
+
+    background: var(--green);
+}
+
+.pageHeading p {
+    margin: 0;
+
+    font-size: clamp(15px, 1.5vw, 20px);
+    line-height: 1.6;
+
+    color: var(--navy);
+}
+
+/* =========================================
+   REGISTRATION CARD
+========================================= */
+
+.registrationCard {
+    width: 100%;
+
+    padding: 32px clamp(24px, 3.5vw, 55px) 36px;
+
+    background: #ffffff;
+    border: 1px solid #f1f3f1;
+    border-radius: 24px;
+
+    box-shadow: 0 5px 35px rgba(16, 27, 53, 0.06);
+}
+
+/* =========================================
+   REGISTRATION STEPPER
+========================================= */
+
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 45px;
+}
+
+.stepItem {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.stepItem:last-child {
+    flex: 0 0 auto;
+}
+
+.stepCircle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #b9bdbf;
+    color: #ffffff;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.activeCircle,
+.completedCircle {
+    background: var(--green);
+}
+
+.stepLabel {
+    color: #6b7075;
+
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.activeLabel {
+    color: var(--green);
+}
+
+.stepLine {
+    flex: 1;
+
+    min-width: 12px;
+    height: 2px;
+
+    background: #d6d9d7;
+}
+
+.completedLine {
+    background: var(--green);
+}
+
+/* =========================================
+   REGISTRATION FORM
+========================================= */
+
+.form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+.formHeading h2 {
+    margin: 0 0 8px;
+
+    font-size: clamp(23px, 2.4vw, 35px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+
+    color: var(--navy);
+}
+
+.formHeading h2 span {
+    color: var(--green);
+}
+
+.formHeading p {
+    margin: 0;
+
+    font-size: 17px;
+    line-height: 1.6;
+
+    color: var(--navy);
+}
+
+.emailAddress {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 15px;
+    color: var(--green);
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.inputGroup {
+    display: flex;
+    align-items: center;
+
+    min-height: 62px;
+    min-width: 0;
+
+    gap: 17px;
+    padding: 0 20px;
+
+    background: #ffffff;
+    border: 1.5px solid #b9bfbb;
+    border-radius: 12px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.inputGroup:focus-within {
+    border-color: var(--green);
+
+    box-shadow: 0 0 0 3px rgba(8, 117, 16, 0.08);
+}
+
+.inputGroup > svg {
+    color: #30383e;
+    flex-shrink: 0;
+}
+
+.inputGroup input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    height: 60px;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 18px;
+    color: var(--navy);
+}
+
+.inputGroup input::placeholder {
+    color: #858b8d;
+}
+
+.inputGroup input:read-only {
+    color: #68716d;
+}
+
+.passwordToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
+    border: none;
+    background: transparent;
+
+    color: #68716d;
+    cursor: pointer;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.primaryButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 61px;
+
+    gap: 14px;
+    padding: 14px 20px;
+
+    background: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 12px;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.primaryButton:hover {
+    background: var(--dark-green);
+
+    box-shadow: 0 6px 18px rgba(8, 117, 16, 0.16);
+}
+
+.primaryButton:focus-visible,
+.passwordToggle:focus-visible,
+.secondaryActions button:focus-visible,
+.bottomActions a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   SECONDARY FORM ACTIONS
+========================================= */
+
+.secondaryActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.secondaryActions button {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--green);
+    cursor: pointer;
+}
+
+.secondaryActions button:hover {
+    text-decoration: underline;
+}
+
+.message {
+    margin: 18px 0 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #526071;
+}
+
+/* =========================================
+   BOTTOM ACTIONS
+========================================= */
+
+.bottomActions {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 0 15px;
+    margin-top: 35px;
+}
+
+.signInSection {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+.signInSection > svg {
+    flex-shrink: 0;
+}
+
+.signInSection p {
+    margin: 0 0 5px;
+
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.signInSection a {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--green);
+
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.bottomDivider {
+    width: 1px;
+    height: 65px;
+
+    background: #d9dedb;
+}
+
+.androidLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    color: var(--green);
+
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.androidLink svg {
+    flex-shrink: 0;
+}
+
+a.androidLink:hover {
+    color: var(--dark-green);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .page {
+        grid-template-columns: 35% minmax(0, 1fr);
+    }
+
+    .registrationSection {
+        padding: 35px 25px;
+    }
+
+    .registrationCard {
+        padding: 28px;
+    }
+
+    .stepper {
+        gap: 8px;
+    }
+
+    .stepItem {
+        gap: 7px;
+    }
+
+    .stepCircle {
+        width: 36px;
+        height: 36px;
+
+        font-size: 17px;
+    }
+
+    .stepLabel {
+        font-size: 12px;
+    }
+
+    .monitoringFeature span {
+        font-size: 13px;
+    }
+
+    .bottomActions {
+        gap: 16px;
+        padding: 0;
+    }
+
+    .androidLink {
+        font-size: 14px;
+        gap: 8px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .page {
+        display: block;
+
+        background: #f3f9f5;
+    }
+
+    .visualSection {
+        display: none;
+    }
+
+    .registrationSection {
+        max-width: 600px;
+        min-height: 100dvh;
+
+        margin: 0 auto;
+        padding: 30px 20px;
+    }
+
+    .mobileBrand {
+        display: flex;
+        justify-content: center;
+
+        margin-bottom: 25px;
+    }
+
+    .mobileBrand img {
+        width: 220px;
+        height: auto;
+    }
+
+    .pageHeading {
+        margin-bottom: 25px;
+    }
+
+    .pageHeading h1 {
+        font-size: 34px;
+        letter-spacing: -0.8px;
+    }
+
+    .pageHeading p {
+        font-size: 14px;
+    }
+
+    .headingLine {
+        width: 60px;
+        height: 4px;
+
+        margin: 12px auto;
+    }
+
+    .registrationCard {
+        padding: 25px 20px;
+
+        border-radius: 18px;
+    }
+
+    .stepper {
+        margin-bottom: 30px;
+    }
+
+    .stepItem {
+        position: relative;
+
+        flex: 1;
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+    .stepItem:last-child {
+        flex: 1;
+    }
+
+    .stepLabel {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    .stepCircle {
+        position: relative;
+        z-index: 1;
+
+        width: 34px;
+        height: 34px;
+
+        font-size: 16px;
+    }
+
+    .stepLine {
+        position: absolute;
+        top: 16px;
+        left: calc(50% + 20px);
+
+        width: calc(100% - 32px);
+        height: 2px;
+    }
+
+    .form {
+        gap: 18px;
+    }
+
+    .formHeading h2 {
+        font-size: 24px;
+    }
+
+    .formHeading p {
+        font-size: 14px;
+    }
+
+    .inputGroup {
+        min-height: 54px;
+
+        gap: 10px;
+        padding: 0 13px;
+    }
+
+    .inputGroup input {
+        height: 52px;
+
+        font-size: 16px;
+    }
+
+    .inputGroup > svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .primaryButton {
+        min-height: 54px;
+
+        gap: 9px;
+        padding: 12px;
+
+        font-size: 16px;
+    }
+
+    .primaryButton svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .bottomActions {
+        gap: 12px;
+
+        margin-top: 25px;
+    }
+
+    .signInSection {
+        gap: 8px;
+    }
+
+    .signInSection > svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .signInSection p {
+        font-size: 12px;
+    }
+
+    .signInSection a {
+        font-size: 15px;
+    }
+
+    .androidLink {
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .androidLink svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .androidLink svg:last-child {
+        width: 16px;
+    }
+
+    .bottomDivider {
+        height: 50px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .registrationSection {
+        padding: 25px 12px;
+    }
+
+    .registrationCard {
+        padding: 22px 15px;
+    }
+
+    .pageHeading h1 {
+        font-size: 29px;
+    }
+
+    .formHeading h2 {
+        font-size: 21px;
+    }
+
+    .stepLabel {
+        font-size: 10px;
+    }
+
+    .bottomActions {
+        gap: 8px;
+    }
+}
+
+/* ALL STEPS — compact registration layout */
+.compactStep .registrationSection {
+    padding: 20px clamp(20px, 3vw, 48px);
+}
+.compactStep .pageHeading { margin-bottom: 16px; }
+.compactStep .pageHeading h1 { font-size: clamp(28px, 3vw, 42px); }
+.compactStep .headingLine { height: 4px; margin: 9px auto; }
+.compactStep .pageHeading p { font-size: 15px; line-height: 1.4; }
+.compactStep .registrationCard { padding: 20px clamp(16px, 2.5vw, 36px); }
+.compactStep .stepper { margin-bottom: 18px; }
+.compactStep .stepCircle { width: 34px; height: 34px; font-size: 16px; }
+.compactStep .form { gap: 10px; }
+.compactStep .formHeading h2 { font-size: clamp(22px, 2.2vw, 28px); margin: 0 0 4px; }
+.compactStep .formHeading p { font-size: 14px; line-height: 1.4; }
+.compactStep .inputGroup { min-height: 46px; gap: 12px; padding: 0 14px; border-radius: 10px; }
+.compactStep .inputGroup input { height: 44px; font-size: 16px; }
+.compactStep .inputGroup > svg { width: 21px; height: 21px; }
+.compactStep .primaryButton { min-height: 46px; padding: 10px 14px; font-size: 16px; border-radius: 10px; }
+.compactStep .primaryButton svg { width: 21px; height: 21px; }
+.compactStep .secondaryActions button { min-height: 24px; }
+.compactStep .message { margin-top: 10px; }
+.compactStep .bottomActions { margin-top: 16px; gap: 14px; padding: 0; }
+.compactStep .bottomDivider { height: 42px; }
+.compactStep .signInSection p { font-size: 14px; }
+.compactStep .signInSection a, .compactStep .androidLink { font-size: 15px; }
+.compactStep .signInSection > svg, .compactStep .androidLink > svg:first-child { width: 30px; height: 30px; }
+
+@media (min-width: 901px) and (max-height: 800px) {
+    .compactStep .registrationSection { padding-block: 12px; }
+    .compactStep .registrationCard { padding-block: 16px; }
+    .compactStep .pageHeading { margin-bottom: 12px; }
+    .compactStep .stepper { margin-bottom: 14px; }
+    .compactStep .bottomActions { margin-top: 12px; }
+    .compactStep .brand { padding-top: 30px; }
+    .compactStep .rmsBrand { margin-top: 20px; }
+    .compactStep .monitoringFeatures { padding-block: 20px; }
+}
+
+@media (max-width: 900px) {
+    .compactStep .registrationSection { padding: 20px 16px; }
+    .compactStep .mobileBrand { margin-bottom: 14px; }
+    .compactStep .mobileBrand img { width: 180px; }
+    .compactStep .stepLine { top: 16px; }
+    .compactStep .form { gap: 12px; }
+    .compactStep .inputGroup { min-height: 48px; }
+    .compactStep .inputGroup input { height: 46px; }
+    .compactStep .bottomActions { gap: 8px; }
+    .compactStep .signInSection p, .compactStep .androidLink { font-size: 12px; }
+    .compactStep .signInSection a { font-size: 14px; }
+}
+@media (max-width: 380px) {
+    .compactStep .registrationSection { padding-inline: 12px; }
+    .compactStep .registrationCard { padding-inline: 12px; }
+    .compactStep .bottomActions { grid-template-columns: 1fr; justify-items: center; }
+    .compactStep .bottomDivider { display: none; }
+}

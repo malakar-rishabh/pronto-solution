@@ -9,6 +9,7 @@ import CompletedProjectsSection from "@/components/website/sections/completed-pr
 import HowItWorksSection from "@/components/website/sections/how-it-works/HowItWorksSection";
 import GlobalPresenceSection from "@/components/website/sections/global-presence/GlobalPresenceSection";
 import ResearchSection from "@/components/website/sections/research/ResearchSection";
+import ChatBot from "@/components/website/chatbot/ChatBot";
 
 export default function HomePage() {
   return (
@@ -24,6 +25,7 @@ export default function HomePage() {
       <HowItWorksSection />
       <CTASection />
       <StatsSection />
+      <ChatBot />
     </>
   );
 }

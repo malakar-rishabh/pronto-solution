@@ -1,0 +1,796 @@
+/* =========================================
+   RMS LOGIN PAGE
+========================================= */
+
+.page {
+    --rms-green: #087510;
+    --rms-dark-green: #07540e;
+    --rms-navy: #101b35;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 40px 24px;
+
+    background: linear-gradient(
+        135deg,
+        #e7f4ed 0%,
+        #f8fafb 35%,
+        #f8fafb 70%,
+        #e1f2e9 100%
+    );
+
+    overflow: hidden;
+}
+
+/* =========================================
+   BACKGROUND DECORATIONS
+========================================= */
+
+.decorationTop {
+    position: absolute;
+    top: -270px;
+    left: -230px;
+
+    width: 650px;
+    height: 480px;
+
+    border-radius: 50%;
+    background: rgba(30, 153, 87, 0.09);
+
+    transform: rotate(-35deg);
+    pointer-events: none;
+}
+
+.decorationBottom {
+    position: absolute;
+    right: -250px;
+    bottom: -320px;
+
+    width: 750px;
+    height: 480px;
+
+    border-radius: 50%;
+    background: rgba(30, 153, 87, 0.12);
+
+    transform: rotate(-35deg);
+    pointer-events: none;
+}
+
+/* =========================================
+   MAIN LOGIN CARD
+========================================= */
+
+.loginCard {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr)
+                           minmax(0, 1.1fr);
+
+    width: 100%;
+    max-width: 1250px;
+
+    background: #ffffff;
+    border-radius: 30px;
+
+    box-shadow: 0 18px 65px rgba(16, 27, 53, 0.09);
+
+    overflow: hidden;
+}
+
+/* =========================================
+   LEFT SIDE IMAGE
+========================================= */
+
+.visualSection {
+    position: relative;
+    min-height: 650px;
+    overflow: hidden;
+    background: #125b22;
+}
+
+.visualImage {
+    object-fit: cover;
+    object-position: center;
+}
+
+.visualOverlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        transparent 45%,
+        rgba(7, 75, 18, 0.12) 65%,
+        rgba(7, 75, 18, 0.96) 100%
+    );
+}
+
+.greenDecoration {
+    position: absolute;
+    top: -170px;
+    left: -180px;
+
+    width: 340px;
+    height: 340px;
+
+    background: linear-gradient(
+        135deg,
+        #126b09,
+        #91c83e
+    );
+
+    border: 12px solid rgba(200, 235, 146, 0.5);
+    border-radius: 50%;
+
+    transform: rotate(-30deg);
+}
+
+.wifiIcon {
+    position: absolute;
+    top: 24%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #ffffff;
+
+    filter: drop-shadow(
+        0 3px 12px rgba(255, 255, 255, 0.25)
+    );
+}
+
+/* =========================================
+   MONITORING FEATURES
+========================================= */
+
+.monitoringFeatures {
+    position: absolute;
+    bottom: 32px;
+    left: 0;
+    right: 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    padding: 0 24px;
+}
+
+.monitoringFeature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    padding: 0 12px;
+
+    color: #ffffff;
+    text-align: center;
+}
+
+.monitoringFeature:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.monitoringFeature span {
+    max-width: 130px;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* =========================================
+   RIGHT SIDE FORM
+========================================= */
+
+.formSection {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 32px 55px 40px;
+
+    color: var(--rms-navy);
+}
+
+/* =========================================
+   PRONTO BRANDING
+========================================= */
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+.brand a {
+    display: flex;
+    justify-content: center;
+}
+
+.logo {
+    display: block;
+
+    width: 290px;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.brandLine {
+    width: 190px;
+    height: 4px;
+
+    margin-top: 5px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--rms-green),
+        transparent
+    );
+}
+
+/* =========================================
+   RMS BRAND
+========================================= */
+
+.rmsBrand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+    margin-bottom: 26px;
+}
+
+.rmsBrand strong {
+    font-size: 49px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1.5px;
+
+    color: var(--rms-navy);
+}
+
+.brandDivider {
+    width: 1px;
+    height: 42px;
+
+    background: var(--rms-green);
+}
+
+.rmsFullName {
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* =========================================
+   FORM HEADING
+========================================= */
+
+.formHeading {
+    margin-bottom: 22px;
+}
+
+.formHeading h1 {
+    margin: 0 0 6px;
+
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+
+    color: var(--rms-navy);
+}
+
+.formHeading p {
+    margin: 0;
+
+    font-size: 16px;
+    line-height: 1.6;
+
+    color: #435067;
+}
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.inputGroup {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 54px;
+
+    padding: 0 15px;
+    gap: 12px;
+
+    border: 1px solid #b8bfc3;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.inputGroup:focus-within {
+    border-color: var(--rms-green);
+
+    box-shadow: 0 0 0 3px rgba(8, 117, 16, 0.09);
+}
+
+.inputIcon {
+    color: #626b70;
+    flex-shrink: 0;
+}
+
+.inputGroup input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+
+    height: 54px;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--rms-navy);
+}
+
+.inputGroup input::placeholder {
+    color: #777e85;
+    opacity: 1;
+}
+
+.passwordToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 36px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #626b70;
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+/* =========================================
+   REMEMBER ME AND FORGOT PASSWORD
+========================================= */
+
+.formOptions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin: 5px 0 8px;
+}
+
+.rememberMe {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.rememberMe input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+
+    accent-color: var(--rms-green);
+    cursor: pointer;
+}
+
+.forgotPassword {
+    color: var(--rms-green);
+
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.forgotPassword:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.loginButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 58px;
+
+    padding: 12px 20px;
+
+    background: var(--rms-green);
+    border: 1px solid var(--rms-green);
+    border-radius: 12px;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.loginButton:hover {
+    background: var(--rms-dark-green);
+
+    box-shadow: 0 5px 18px rgba(8, 117, 16, 0.18);
+}
+
+.formMessage {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.5;
+    color: #526071;
+    text-align: center;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.divider {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+    margin: 23px 0;
+}
+
+.divider span {
+    flex: 1;
+    height: 1px;
+
+    background: #d9dedb;
+}
+
+.divider p {
+    margin: 0;
+
+    color: #626b70;
+    font-size: 15px;
+}
+
+/* =========================================
+   CREATE ACCOUNT BUTTON
+========================================= */
+
+.registerButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 57px;
+
+    padding: 12px 18px;
+
+    background: transparent;
+    border: 1.5px solid var(--rms-green);
+    border-radius: 12px;
+
+    color: var(--rms-green);
+
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: background 0.25s ease;
+}
+
+.registerButton:hover {
+    background: #edf8ee;
+}
+
+.loginButton:focus-visible,
+.registerButton:focus-visible,
+.passwordToggle:focus-visible,
+.forgotPassword:focus-visible {
+    outline: 2px solid var(--rms-green);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .formSection {
+        padding: 30px;
+    }
+
+    .rmsBrand strong {
+        font-size: 42px;
+    }
+
+    .rmsFullName {
+        font-size: 17px;
+    }
+
+    .monitoringFeatures {
+        padding: 0 12px;
+    }
+
+    .monitoringFeature {
+        padding: 0 8px;
+    }
+
+    .monitoringFeature span {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .page {
+        padding: 24px 16px;
+    }
+
+    .loginCard {
+        grid-template-columns: minmax(0, 1fr);
+
+        max-width: 500px;
+        border-radius: 22px;
+    }
+
+    .visualSection {
+        display: none;
+    }
+
+    .formSection {
+        padding: 32px 26px;
+    }
+
+    .logo {
+        width: 235px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .rmsBrand {
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .rmsBrand strong {
+        font-size: 40px;
+    }
+
+    .brandDivider {
+        height: 34px;
+    }
+
+    .rmsFullName {
+        font-size: 16px;
+    }
+
+    .formHeading h1 {
+        font-size: 30px;
+    }
+
+    .formHeading p {
+        font-size: 14px;
+    }
+
+    .inputGroup {
+        padding: 0 12px;
+        gap: 9px;
+    }
+
+    .inputGroup input {
+        font-size: 16px;
+    }
+
+    .inputIcon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .rememberMe,
+    .forgotPassword {
+        font-size: 13px;
+    }
+
+    .loginButton {
+        font-size: 19px;
+        min-height: 54px;
+    }
+
+    .registerButton {
+        font-size: 17px;
+        min-height: 54px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .page {
+        padding: 16px 12px;
+    }
+
+    .formSection {
+        padding: 26px 18px;
+    }
+
+    .rmsBrand strong {
+        font-size: 34px;
+    }
+
+    .rmsFullName {
+        font-size: 14px;
+    }
+
+    .formOptions {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   COMPACT RMS LOGIN LAYOUT
+========================================= */
+
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 16px 24px;
+}
+
+.loginCard {
+    max-width: 1250px;
+    box-sizing: border-box;
+}
+
+.visualSection {
+    min-height: 0;
+}
+
+.formSection {
+    padding: 24px 45px;
+}
+
+.brand {
+    margin-bottom: 12px;
+}
+
+.logo {
+    width: 250px;
+}
+
+.rmsBrand {
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.rmsBrand strong {
+    font-size: 40px;
+}
+
+.rmsFullName {
+    font-size: 18px;
+}
+
+.brandDivider {
+    height: 34px;
+}
+
+.formHeading {
+    margin-bottom: 16px;
+}
+
+.formHeading h1 {
+    font-size: clamp(26px, 3vw, 34px);
+}
+
+.formHeading p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.form {
+    gap: 12px;
+}
+
+.inputGroup {
+    min-height: 46px;
+    box-sizing: border-box;
+}
+
+.inputGroup input {
+    height: 44px;
+    font-size: 16px;
+}
+
+.formOptions {
+    margin: 2px 0 4px;
+}
+
+.loginButton {
+    min-height: 48px;
+    padding: 10px 18px;
+    font-size: 19px;
+    box-sizing: border-box;
+}
+
+.divider {
+    margin: 16px 0;
+}
+
+.registerButton {
+    min-height: 48px;
+    padding: 10px 16px;
+    font-size: 17px;
+    box-sizing: border-box;
+}
+
+.monitoringFeatures {
+    bottom: 24px;
+}

@@ -59,17 +59,33 @@ export const navigation = [
     ],
   },
   {
-    label: "Complaints & Warranty",
+    label: "After-Sales",
     href: "https://prontorenewable.evidyam.in/index.php",
     children: [
       {
-        label: "Complaints",
+        label: "Register Complaint",
         href: "https://prontorenewables.com/prontocrm/customer_grievance.php",
       },
       {
-        label: "Warranty",
-        href: "https://prontorenewables.com/prontocrm/warranty_registration.php",
+       label: "Register Warranty",
+        href: "https://prontorenewables.com/prontocrm/warranty_registration.php", 
       },
+       {
+        label: "Claim Warranty",
+        href: "https://prontorenewables.com/prontocrm/warranty_claim.php",
+      },
+      {
+        label: "Track Complaint",
+        href: "https://prontorenewable.evidyam.in/index.php",
+      },
+      // {
+      //   label: "Complaints",
+      //   href: "https://prontorenewables.com/prontocrm/customer_grievance.php",
+      // },
+      // {
+      //   label: "Warranty",
+      //   href: "https://prontorenewables.com/prontocrm/warranty_registration.php",
+      // },
     ],
   },
   {
