@@ -44,7 +44,7 @@ import {
 } from "@/lib/live-chat";
 
 import styles from "./ChatBot.module.css";
-
+const ENABLE_LIVE_CHAT = process.env.NEXT_PUBLIC_ENABLE_LIVE_CHAT === "true";
 const welcomeMessage: ChatMessage = {
     role: "model",
     text: "👋 Hi! Welcome to Pronto Solutions.\nHow can we help you today?",
@@ -112,7 +112,7 @@ export default function ChatBot() {
     const archivedChat = useRef<string | null>(null);
 
     useEffect(() => {
-        if (!chatId) return;
+        if (!ENABLE_LIVE_CHAT || !chatId) return;
         const fail = (error: Error) => {
             console.error("Live chat listener:", error);
             setError("Live support connection interrupted. Please contact our team.");
@@ -131,7 +131,7 @@ export default function ChatBot() {
     const isAgentTyping = useLiveTyping(
         chatId,
         "customer",
-        !!chatId && status === "active" && isOpen,
+        ENABLE_LIVE_CHAT && !!chatId && status === "active" && isOpen,
         input
     );
     const [isLoading, setIsLoading] = useState(false);
@@ -158,7 +158,7 @@ export default function ChatBot() {
     }, [messages, liveMessages, status, isLoading, error, isOpen, isAgentTyping, displayHistory]);
 
     useEffect(() => {
-        if (!chatId || status !== "closed" || !liveReady || isLoading || archivedChat.current === chatId) return;
+        if (!ENABLE_LIVE_CHAT || !chatId || status !== "closed" || !liveReady || isLoading || archivedChat.current === chatId) return;
         archivedChat.current = chatId;
         setDisplayHistory(previous => [
             ...previous,
@@ -209,7 +209,7 @@ export default function ChatBot() {
 
         pendingRef.current = true;
 
-        if (chatId || wantsHuman(text)) {
+        if (ENABLE_LIVE_CHAT && (chatId || wantsHuman(text))) {
             setIsLoading(true);
             setError("");
             setShowEmojis(false);
@@ -254,6 +254,17 @@ export default function ChatBot() {
         setIsLoading(true);
 
         try {
+            if (!ENABLE_LIVE_CHAT && wantsHuman(text)) {
+                setMessages((previous) => [
+                    ...previous,
+                    {
+                        role: "model",
+                        text: "Live human chat is currently unavailable. Please contact our Pronto team through the Contact Us page. I can still help you with product and service questions.",
+                    },
+                ]);
+                return;
+            }
+
             const conversation =
                 updatedMessages.slice(1);
 
@@ -397,7 +408,7 @@ export default function ChatBot() {
 
                         {messages.length === 1 && !displayHistory.length && !chatId && (
                             <div className={styles.quickActions}>
-                                {quickActions.map((action) => {
+                                {quickActions.filter((action) => ENABLE_LIVE_CHAT || action.title !== "Talk to an Expert").map((action) => {
                                     const Icon = action.icon;
 
                                     const content = (
@@ -435,7 +446,7 @@ export default function ChatBot() {
                             </div>
                         )}
 
-                        {chatId && (
+                        {ENABLE_LIVE_CHAT && chatId && (
                             <>
                                 <div className={styles.messageBubble} role="status">
                                     {status === "active" ? "A Pronto support agent has joined the chat." : status === "closed" ? "Your support conversation has ended." : "Your support request has been created. Please wait for an available Pronto team member."}
@@ -452,8 +463,14 @@ export default function ChatBot() {
                                 {isAgentTyping && <TypingIndicator label="Pronto Customer Care" />}
                             </>
                         )}
-                        {!chatId && (messages.length > 1 || displayHistory.length > 0) && (
+                        {ENABLE_LIVE_CHAT && !chatId && (messages.length > 1 || displayHistory.length > 0) && (
                             <button type="button" className={styles.actionButton} disabled={isLoading} onClick={() => void sendMessage("I want to talk to a human support agent.")}><Headset size={19} /> Talk to an Expert</button>
+                        )}
+
+                        {!ENABLE_LIVE_CHAT && messages.length > 1 && (
+                            <Link href="/contact" className={styles.actionButton} onClick={closeChat}>
+                                <Headset size={19} /> Contact our team
+                            </Link>
                         )}
 
                         {/* Typing Indicator */}
@@ -566,7 +583,7 @@ export default function ChatBot() {
 
                         <p className={styles.privacyNote}>
                             AI can make mistakes. AI messages are processed by Google.
-                            Live support messages are stored in Firebase and visible to authorized support staff. Do not share sensitive information.
+                            {ENABLE_LIVE_CHAT && " Live support messages are stored in Firebase and visible to authorized support staff."} Do not share sensitive information.
                         </p>
                     </div>
                 </section>
