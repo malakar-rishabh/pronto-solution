@@ -1,3 +1,5 @@
+"use client";
+
 import { GoogleGenAI } from "@google/genai";
 
 export interface ChatMessage {
@@ -58,7 +60,18 @@ Instructions:
 
 11. Prefer plain text and short paragraphs.
     Avoid unnecessary Markdown formatting.
+
+12. Live human chat is currently unavailable.
+    Do not promise that a human agent will join
+    the conversation.
+
+13. Never claim that a callback request has been
+    submitted unless the application confirms it.
 `;
+
+const MODEL_NAME =
+    process.env.NEXT_PUBLIC_GEMINI_MODEL?.trim() ||
+    "gemini-3.5-flash-lite";
 
 export async function getGeminiResponse(
     messages: ChatMessage[]
@@ -67,13 +80,9 @@ export async function getGeminiResponse(
     const apiKey =
         process.env.NEXT_PUBLIC_GEMINI_API_KEY?.trim();
 
-    const model =
-        process.env.NEXT_PUBLIC_GEMINI_MODEL?.trim() ||
-        "gemini-3.5-flash-lite";
-
     if (!apiKey) {
         throw new Error(
-            "Gemini API key is missing. Check your .env.local file."
+            "Gemini API key is missing. Check your environment variables."
         );
     }
 
@@ -81,39 +90,37 @@ export async function getGeminiResponse(
         throw new Error("Please enter a message.");
     }
 
-    const ai = new GoogleGenAI({
-        apiKey,
-    });
+    const history = messages
+        .filter((message) => message.text.trim())
+        .slice(-11);
+
+    while (
+        history.length &&
+        history[0].role !== "user"
+    ) {
+        history.shift();
+    }
+
+    if (!history.length) {
+        throw new Error("No valid user message.");
+    }
 
     try {
 
-        // Keep recent conversation history.
-        const history = messages
-            .filter((message) => message.text.trim())
-            .slice(-11);
-
-        // Conversation should begin with a user message.
-        while (
-            history.length &&
-            history[0].role !== "user"
-        ) {
-            history.shift();
-        }
-
-        if (!history.length) {
-            throw new Error("No valid user message.");
-        }
+        const ai = new GoogleGenAI({
+            apiKey,
+        });
 
         const response = await ai.models.generateContent({
 
-            model,
+            model: MODEL_NAME,
 
             contents: history.map((message) => ({
                 role: message.role,
 
                 parts: [
                     {
-                        text: message.text,
+                        text: message.text.trim(),
                     },
                 ],
             })),
@@ -144,38 +151,47 @@ export async function getGeminiResponse(
                 ? error.message
                 : String(error);
 
-        console.error("Gemini API Error:", errorMessage);
+        console.error(
+            "Gemini API Error:",
+            errorMessage
+        );
 
         // Invalid API key
+
         if (
             errorMessage.includes("API_KEY_INVALID") ||
             errorMessage.includes("API key not valid") ||
             errorMessage.includes("401")
         ) {
             throw new Error(
-                "Invalid Gemini API key. Please check your configuration."
+                "Invalid Gemini API key. Check your configuration."
             );
         }
 
         // Permission denied
-        if (errorMessage.includes("403")) {
+
+        if (
+            errorMessage.includes("403") ||
+            errorMessage.includes("PERMISSION_DENIED")
+        ) {
             throw new Error(
-                "Gemini API access denied. Check your API key permissions."
+                "Gemini API access denied."
             );
         }
 
         // Model unavailable
+
         if (
             errorMessage.includes("404") ||
             errorMessage.includes("NOT_FOUND")
         ) {
             throw new Error(
-                `Gemini model "${model}" is unavailable. ` +
-                "Check your model configuration."
+                `Gemini model "${MODEL_NAME}" is unavailable.`
             );
         }
 
-        // Free tier quota exceeded
+        // Usage limit exceeded
+
         if (
             errorMessage.includes("429") ||
             errorMessage.includes("RESOURCE_EXHAUSTED")
@@ -185,13 +201,25 @@ export async function getGeminiResponse(
             );
         }
 
-        // Google server unavailable
+        // Server unavailable
+
         if (
             errorMessage.includes("503") ||
             errorMessage.includes("UNAVAILABLE")
         ) {
             throw new Error(
                 "Gemini is temporarily unavailable. Please try again."
+            );
+        }
+
+        // Network error
+
+        if (
+            errorMessage.includes("Failed to fetch") ||
+            errorMessage.includes("NetworkError")
+        ) {
+            throw new Error(
+                "Please check your internet connection."
             );
         }
 
